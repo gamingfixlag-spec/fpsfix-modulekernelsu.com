@@ -223,7 +223,7 @@ const seed=[
 ['FPS UNLOCKER','v2.0','Gaming Modules',['magisk','kernelsu'],13,15,64100,'Gỡ giới hạn tốc độ khung hình trên các trò chơi và màn hình được hỗ trợ.'],
 ['GAME TURBO ENGINE','v1.6','GPU Engine',['ax'],11,20,18900,'Bộ điều khiển GPU với cấu hình riêng cho từng trò chơi dành cho AxManager.'],
 ['KERNEL PERFORMANCE','v5.2','System Optimization',['apatch','kernelsu'],12,26,53000,'Các cấu hình thông số kernel được thiết lập sẵn để tối ưu độ trễ, thông lượng và nhiệt độ.']
-].map((a,i)=>({id:i+1,name:a[0],ver:a[1],cat:a[2],root:a[3],android:a[4],date:d(a[5]),dl:a[6],desc:a[7],author:['PulseDev','NovaLabs','AtomTeam','Hyperion','VoltCraft','FrameLab','AxForge','KernelWorks'][i],devices:['Snapdragon 7/8 series','MediaTek Dimensity','Most ARM64 devices','Snapdragon 8 series'][i%4],github:'https://github.com',zip:'#',img:''}));
+].map((a,i)=>({id:i+1,name:a[0],ver:a[1],cat:a[2],root:a[3],android:a[4],date:d(a[5]),dl:a[6],desc:a[7],author:['PulseDev','NovaLabs','AtomTeam','Hyperion','VoltCraft','FrameLab','AxForge','KernelWorks'][i],devices:['Snapdragon 7/8 series','MediaTek Dimensity','Most ARM64 devices','Snapdragon 8 series'][i%4],github:'https://github.com',zip: a[0] === 'MARBLE TURBO BOOST V2' ? 'https://link4sub.com/jmhgkgyd' :'#',img:''}));
 try{const m=JSON.parse(localStorage.getItem('am_mods')),c=JSON.parse(localStorage.getItem('am_cats'));mods=m&&m.length?m:seed;if(c&&c.length)cats=c}catch(e){mods=seed}
 if(!mods.length)mods=seed;
 
