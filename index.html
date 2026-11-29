@@ -403,6 +403,7 @@ try{
     localStorage.removeItem('am_mods');
     localStorage.removeItem('am_cats');
     localStorage.setItem('am_ver',DATA_VER);
+    location.reload();
     mods=seed;
   }else{
     const m=JSON.parse(localStorage.getItem('am_mods')),c=JSON.parse(localStorage.getItem('am_cats'));
