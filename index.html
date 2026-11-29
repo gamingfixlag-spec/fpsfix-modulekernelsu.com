@@ -218,6 +218,7 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 const save=()=>{try{localStorage.setItem('am_ver',DATA_VER);localStorage.setItem('am_mods',JSON.stringify(mods));localStorage.setItem('am_cats',JSON.stringify(cats))}catch(e){}};
 const avatar=m=>m.img?`<img class="av" src="${esc(m.img)}" alt="" onerror="this.outerHTML='<div class=&quot;av&quot; style=&quot;background:#0a84c6&quot;>${esc(m.name[0])}</div>'">`:`<div class="av" style="background:linear-gradient(135deg,${col[m.id%4].split(',')[0]},${col[m.id%4].split(',')[1]})">${esc(m.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</div>`;
 const d=(n)=>{const t=new Date();t.setDate(t.getDate()-n);return t.toISOString().slice(0,10)};
+const seed=[
 ['LIEN QUAN MOBILE ENABLE 120 FPS','v1.0','Kích Hoạt 120 Fps',['magisk','kernelsu'],11,1,22500,'Kích hoạt 120 fps cho liên quân mobile trên các thiết bị.',LIEN_QUAN_MOBILE_ENABLE_120_FPS],
 ['MARBLE TURBO BOOST V2','v2.4','Module Hiệu Năng',['magisk','kernelsu'],11,1,48200,'Tinh chỉnh bộ lập lịch (scheduler) và tham số I/O để hiệu năng hằng ngày mượt mà hơn.',DEFAULT_ZIP],
 ['MLBB OPTIMIZER','v1.9','Module Chơi Game',['magisk','kernelsu','apatch'],10,3,91500,'Ổn định nhịp khung hình và giảm tải nền khi chơi game.',DEFAULT_ZIP],
@@ -234,6 +235,7 @@ try{
     localStorage.removeItem('am_mods');
     localStorage.removeItem('am_cats');
     localStorage.setItem('am_ver',DATA_VER);
+    location.reload();
     mods=seed;
   }else{
     const m=JSON.parse(localStorage.getItem('am_mods')),c=JSON.parse(localStorage.getItem('am_cats'));
