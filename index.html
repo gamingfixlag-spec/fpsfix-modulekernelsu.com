@@ -215,16 +215,15 @@ const save=()=>{try{localStorage.setItem('am_mods',JSON.stringify(mods));localSt
 const avatar=m=>m.img?`<img class="av" src="${esc(m.img)}" alt="" onerror="this.outerHTML='<div class=&quot;av&quot; style=&quot;background:#0a84c6&quot;>${esc(m.name[0])}</div>'">`:`<div class="av" style="background:linear-gradient(135deg,${col[m.id%4].split(',')[0]},${col[m.id%4].split(',')[1]})">${esc(m.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</div>`;
 const d=(n)=>{const t=new Date();t.setDate(t.getDate()-n);return t.toISOString().slice(0,10)};
 const seed=[
-['Enable Performance 120 Fps Liên Quân Mobile OPT ( Fix )','V1.0','Module Hiệu Năng',['magisk','kernelsu'],11,1,48200,'tối ưu hóa hiệu năng chơi game Liên Quân Mobile trên các thiết bị Adroid 11 trở lên.',['https://link4sub.com/jmhgkgyd']],
 ['MARBLE TURBO BOOST V2','v2.4','Module Hiệu Năng',['magisk','kernelsu'],11,1,48200,'Tinh chỉnh bộ lập lịch (scheduler) và tham số I/O để hiệu năng hằng ngày mượt mà hơn.'],
 ['MLBB OPTIMIZER','v1.9','Module Chơi Game',['magisk','kernelsu','apatch'],10,3,91500,'Ổn định nhịp khung hình và giảm tải nền khi chơi game.'],
 ['ATOMIC BOOSTER','v3.1','Module Hiệu Năng',['magisk','apatch'],12,5,37800,'Tinh chỉnh nhẹ lúc khởi động giúp quản lý RAM và mở ứng dụng nhanh hơn.'],
-['HYPERION CPU BOOST','v1.3','Tinh Chỉnh CPU & GPU',['apatch','kernelsu'],12,8,22400,'Hồ sơ bộ điều chỉnh CPU thích ứng với tệp cấu hình đơn giản.'], ['https://link4sub.com/a96neqf4']
+['HYPERION CPU BOOST','v1.3','Tinh Chỉnh CPU & GPU',['apatch','kernelsu'],12,8,22400,'Hồ sơ bộ điều chỉnh CPU thích ứng với tệp cấu hình đơn giản.'],
 ['BATTERY SAVER PRO','v4.0','Tối Ưu Pin',['magisk','kernelsu','apatch'],10,12,76300,'Tinh chỉnh chế độ nghỉ sâu và kiểm soát wakelock để kéo dài thời lượng pin.'],
-['FPS UNLOCKER','v2.0','Module Chơi Game',['magisk','kernelsu'],13,15,64100,'Gỡ giới hạn tốc độ khung hình trên các game và màn hình được hỗ trợ.'], ['https://link4sub.com/xatg8jpe']
-['GAME TURBO ENGINE','v1.6','GPU Engine',['ax'],11,20,18900,'Bộ điều chỉnh GPU theo từng game dành cho AxManager.','https://link4sub.com/xyz123'],
+['FPS UNLOCKER','v2.0','Module Chơi Game',['magisk','kernelsu'],13,15,64100,'Gỡ giới hạn tốc độ khung hình trên các game và màn hình được hỗ trợ.'],
+['GAME TURBO ENGINE','v1.6','GPU Engine',['ax'],11,20,18900,'Bộ điều chỉnh GPU theo từng game dành cho AxManager.'],
 ['KERNEL PERFORMANCE','v5.2','Tối Ưu Hệ Thống',['apatch','kernelsu'],12,26,53000,'Các cấu hình tham số kernel tối ưu độ trễ, thông lượng và nhiệt độ.']
-].map((a,i)=>({id:i+1,name:a[0],ver:a[1],cat:a[2],root:a[3],android:a[4],date:d(a[5]),dl:a[6],desc:a[7],author:['PulseDev','NovaLabs','AtomTeam','Hyperion','VoltCraft','FrameLab','AxForge','KernelWorks'][i],devices:['Dòng Snapdragon 7/8','MediaTek Dimensity','Hầu hết thiết bị ARM64','Dòng Snapdragon 8'][i%4],github:'https://github.com',zip: a[8] || '#',img:''}));
+].map((a,i)=>({id:i+1,name:a[0],ver:a[1],cat:a[2],root:a[3],android:a[4],date:d(a[5]),dl:a[6],desc:a[7],author:['PulseDev','NovaLabs','AtomTeam','Hyperion','VoltCraft','FrameLab','AxForge','KernelWorks'][i],devices:['Dòng Snapdragon 7/8','MediaTek Dimensity','Hầu hết thiết bị ARM64','Dòng Snapdragon 8'][i%4],github:'https://github.com',zip:a[8]|| ['https://link4sub.com/a96neqf4a96neqf4',img]('https://link4sub.com/a96neqf4a96neqf4',img),img:''}));
 try{const m=JSON.parse(localStorage.getItem('am_mods')),c=JSON.parse(localStorage.getItem('am_cats'));mods=m&&m.length?m:seed;if(c&&c.length)cats=c}catch(e){mods=seed}
 if(!mods.length)mods=seed;
 
