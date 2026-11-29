@@ -204,6 +204,8 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const DATA_VER='2026-11-29-v2';
+const DEFAULT_ZIP='https://link4sub.com/a96neqf4a96neqf4';
 const G={magisk:'Magisk & KernelSU',apatch:'Module APatch',ax:'Plugin AxManager',nonroot:'Công cụ không root'};
 let cats=[['Module Hiệu Năng','magisk'],['Tối Ưu Pin','magisk'],['Module Chơi Game','magisk'],['Tăng Cường Âm Thanh','magisk'],['Tối Ưu Mạng','magisk'],['Tối Ưu Hệ Thống','apatch'],['Tinh Chỉnh CPU & GPU','apatch'],['Script Tùy Chỉnh','apatch'],['GPU Engine','ax'],['Công Cụ Pin','ax'],['Performance Engine','ax'],['Ứng Dụng Shizuku','nonroot'],['Tiện Ích Android','nonroot'],['Quản Lý Hệ Thống','nonroot']];
 const col=['#0a84c6,#05507a','#38bdf8,#0a5a85','#0e6ba8,#021b2b','#1aa3d9,#03304a'];
@@ -211,20 +213,32 @@ let mods=[],shown=6,editId=null;
 const gOf=c=>(cats.find(x=>x[0]==c)||[0,'magisk'])[1];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)};
-const save=()=>{try{localStorage.setItem('am_mods',JSON.stringify(mods));localStorage.setItem('am_cats',JSON.stringify(cats))}catch(e){}};
+const save=()=>{try{localStorage.setItem('am_ver',DATA_VER);localStorage.setItem('am_mods',JSON.stringify(mods));localStorage.setItem('am_cats',JSON.stringify(cats))}catch(e){}};
 const avatar=m=>m.img?`<img class="av" src="${esc(m.img)}" alt="" onerror="this.outerHTML='<div class=&quot;av&quot; style=&quot;background:#0a84c6&quot;>${esc(m.name[0])}</div>'">`:`<div class="av" style="background:linear-gradient(135deg,${col[m.id%4].split(',')[0]},${col[m.id%4].split(',')[1]})">${esc(m.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</div>`;
 const d=(n)=>{const t=new Date();t.setDate(t.getDate()-n);return t.toISOString().slice(0,10)};
 const seed=[
-['MARBLE TURBO BOOST V2','v2.4','Module Hiệu Năng',['magisk','kernelsu'],11,1,48200,'Tinh chỉnh bộ lập lịch (scheduler) và tham số I/O để hiệu năng hằng ngày mượt mà hơn.'],
-['MLBB OPTIMIZER','v1.9','Module Chơi Game',['magisk','kernelsu','apatch'],10,3,91500,'Ổn định nhịp khung hình và giảm tải nền khi chơi game.'],
-['ATOMIC BOOSTER','v3.1','Module Hiệu Năng',['magisk','apatch'],12,5,37800,'Tinh chỉnh nhẹ lúc khởi động giúp quản lý RAM và mở ứng dụng nhanh hơn.'],
-['HYPERION CPU BOOST','v1.3','Tinh Chỉnh CPU & GPU',['apatch','kernelsu'],12,8,22400,'Hồ sơ bộ điều chỉnh CPU thích ứng với tệp cấu hình đơn giản.'],
-['BATTERY SAVER PRO','v4.0','Tối Ưu Pin',['magisk','kernelsu','apatch'],10,12,76300,'Tinh chỉnh chế độ nghỉ sâu và kiểm soát wakelock để kéo dài thời lượng pin.'],
-['FPS UNLOCKER','v2.0','Module Chơi Game',['magisk','kernelsu'],13,15,64100,'Gỡ giới hạn tốc độ khung hình trên các game và màn hình được hỗ trợ.'],
-['GAME TURBO ENGINE','v1.6','GPU Engine',['ax'],11,20,18900,'Bộ điều chỉnh GPU theo từng game dành cho AxManager.'],
-['KERNEL PERFORMANCE','v5.2','Tối Ưu Hệ Thống',['apatch','kernelsu'],12,26,53000,'Các cấu hình tham số kernel tối ưu độ trễ, thông lượng và nhiệt độ.']
-].map((a,i)=>({id:i+1,name:a[0],ver:a[1],cat:a[2],root:a[3],android:a[4],date:d(a[5]),dl:a[6],desc:a[7],author:['PulseDev','NovaLabs','AtomTeam','Hyperion','VoltCraft','FrameLab','AxForge','KernelWorks'][i],devices:['Dòng Snapdragon 7/8','MediaTek Dimensity','Hầu hết thiết bị ARM64','Dòng Snapdragon 8'][i%4],github:'https://github.com',zip:a[8]|| ['https://link4sub.com/a96neqf4a96neqf4',img]('https://link4sub.com/a96neqf4a96neqf4',img),img:''}));
-try{const m=JSON.parse(localStorage.getItem('am_mods')),c=JSON.parse(localStorage.getItem('am_cats'));mods=m&&m.length?m:seed;if(c&&c.length)cats=c}catch(e){mods=seed}
+['MARBLE TURBO BOOST V2','v2.4','Module Hiệu Năng',['magisk','kernelsu'],11,1,48200,'Tinh chỉnh bộ lập lịch (scheduler) và tham số I/O để hiệu năng hằng ngày mượt mà hơn.',DEFAULT_ZIP],
+['MLBB OPTIMIZER','v1.9','Module Chơi Game',['magisk','kernelsu','apatch'],10,3,91500,'Ổn định nhịp khung hình và giảm tải nền khi chơi game.',DEFAULT_ZIP],
+['ATOMIC BOOSTER','v3.1','Module Hiệu Năng',['magisk','apatch'],12,5,37800,'Tinh chỉnh nhẹ lúc khởi động giúp quản lý RAM và mở ứng dụng nhanh hơn.',DEFAULT_ZIP],
+['HYPERION CPU BOOST','v1.3','Tinh Chỉnh CPU & GPU',['apatch','kernelsu'],12,8,22400,'Hồ sơ bộ điều chỉnh CPU thích ứng với tệp cấu hình đơn giản.',DEFAULT_ZIP],
+['BATTERY SAVER PRO','v4.0','Tối Ưu Pin',['magisk','kernelsu','apatch'],10,12,76300,'Tinh chỉnh chế độ nghỉ sâu và kiểm soát wakelock để kéo dài thời lượng pin.',DEFAULT_ZIP],
+['FPS UNLOCKER','v2.0','Module Chơi Game',['magisk','kernelsu'],13,15,64100,'Gỡ giới hạn tốc độ khung hình trên các game và màn hình được hỗ trợ.',DEFAULT_ZIP],
+['GAME TURBO ENGINE','v1.6','GPU Engine',['ax'],11,20,18900,'Bộ điều chỉnh GPU theo từng game dành cho AxManager.',DEFAULT_ZIP],
+['KERNEL PERFORMANCE','v5.2','Tối Ưu Hệ Thống',['apatch','kernelsu'],12,26,53000,'Các cấu hình tham số kernel tối ưu độ trễ, thông lượng và nhiệt độ.',DEFAULT_ZIP]
+].map((a,i)=>({id:i+1,name:a[0],ver:a[1],cat:a[2],root:a[3],android:a[4],date:d(a[5]),dl:a[6],desc:a[7],author:['PulseDev','NovaLabs','AtomTeam','Hyperion','VoltCraft','FrameLab','AxForge','KernelWorks'][i],devices:['Dòng Snapdragon 7/8','MediaTek Dimensity','Hầu hết thiết bị ARM64','Dòng Snapdragon 8'][i%4],github:'https://github.com',zip:a[8]||DEFAULT_ZIP,img:''}));
+try{
+  const ver=localStorage.getItem('am_ver');
+  if(ver!==DATA_VER){
+    localStorage.removeItem('am_mods');
+    localStorage.removeItem('am_cats');
+    localStorage.setItem('am_ver',DATA_VER);
+    mods=seed;
+  }else{
+    const m=JSON.parse(localStorage.getItem('am_mods')),c=JSON.parse(localStorage.getItem('am_cats'));
+    mods=m&&m.length?m:seed;
+    if(c&&c.length)cats=c;
+  }
+}catch(e){mods=seed}
 if(!mods.length)mods=seed;
 
 function filtered(){
@@ -259,7 +273,10 @@ function go(g,c){
 function detail(id){
   const m=mods.find(x=>x.id==id);if(!m)return;
   const rn={magisk:'Magisk',kernelsu:'KernelSU',apatch:'APatch',ax:'AxManager',none:'Không có'};
-  const cmd=`# Magisk / KernelSU / APatch\n# Module → Cài đặt từ bộ nhớ → chọn file ZIP\nadb push ${m.name.toLowerCase().replace(/\s+/g,'-')}.zip /sdcard/Download/\nsu -c magisk --install-module /sdcard/Download/${m.name.toLowerCase().replace(/\s+/g,'-')}.zip`;
+  const cmd=`# Magisk / KernelSU / APatch
+# Module → Cài đặt từ bộ nhớ → chọn file ZIP
+adb push ${m.name.toLowerCase().replace(/\s+/g,'-')}.zip /sdcard/Download/
+su -c magisk --install-module /sdcard/Download/${m.name.toLowerCase().replace(/\s+/g,'-')}.zip`;
   $('#dc').innerHTML=`<div class="dh">${avatar(m)}<div><h2 style="margin:0">${esc(m.name)}</h2><span class="ver">Mới nhất ${esc(m.ver)}</span> <span class="tag">${esc(m.cat)}</span></div></div>
   <div class="info"><div><small>Tác giả</small>${esc(m.author)}</div><div><small>Cập nhật</small>${esc(m.date)}</div><div><small>Thiết bị</small>${esc(m.devices)}</div><div><small>Android</small>${m.android}+</div><div><small>Yêu cầu root</small>${m.root[0]=='none'?'Không':'Có'}</div><div><small>Hỗ trợ</small>${m.root.map(r=>rn[r]||r).join(' / ')}</div><div><small>Lượt tải</small>${m.dl.toLocaleString()}</div><div style="grid-column:1/-1"><small>Liên kết tải ZIP</small>${m.zip&&m.zip!='#'?esc(m.zip):'Chưa thiết lập'}</div></div>
   <h4>Giới thiệu</h4><p style="color:var(--mut)">${esc(m.desc)} Được xây dựng cho những ai muốn hiệu quả rõ rệt mà không cồng kềnh.</p>
@@ -277,7 +294,9 @@ function copy(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promi
 function download(id){
   const m=mods.find(x=>x.id==id);if(!m)return;m.dl++;save();
   if(m.zip&&m.zip!='#'){window.open(m.zip,'_blank','noopener')}
-  else{const b=new Blob([`${m.name} ${m.ver}\nTệp giữ chỗ demo. Hãy thay liên kết ZIP trong bảng quản trị bằng tệp thật.\n`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=m.name.toLowerCase().replace(/\s+/g,'-')+'-demo.txt';a.click()}
+  else{const b=new Blob([`${m.name} ${m.ver}
+Tệp giữ chỗ demo. Hãy thay liên kết ZIP trong bảng quản trị bằng tệp thật.
+`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=m.name.toLowerCase().replace(/\s+/g,'-')+'-demo.txt';a.click()}
   toast('Bắt đầu tải xuống: '+m.name);stats();
 }
 function closeAll(){$$('.modal,#so').forEach(x=>x.classList.remove('on'));if(location.hash.startsWith('#module-'))history.replaceState(null,'','#latest')}
@@ -333,7 +352,9 @@ $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 try{const t=localStorage.getItem('am_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
 fillCats();groups();render();stats();
 if(location.hash.startsWith('#module-'))detail(location.hash.slice(8));
-addEventListener('load',()=>{const l=$('#loader');l.style.opacity=0;setTimeout(()=>l.remove(),400)});
+const hideLoader=()=>{const l=$('#loader');if(!l||l.dataset.done)return;l.dataset.done='1';l.style.opacity=0;setTimeout(()=>l.remove(),400)};
+addEventListener('load',hideLoader);
+setTimeout(hideLoader,1500);
 </script>
 </body>
 </html>
