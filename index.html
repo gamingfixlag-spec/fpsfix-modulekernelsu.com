@@ -205,29 +205,8 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const DATA_VER='2026-11-29-v2';
-const DEFAULT_ZIP='';
-// Gắn link riêng cho từng module theo đúng tên (`name`)
-const MODULE_LINKS = {
-  'MARBLE TURBO BOOST V2': [
-    { label: 'Link 1 (Marble)', url: '' },
-    { label: 'Link 2 (Dự phòng)', url: '' }
-  ],
-  'MLBB OPTIMIZER': [
-    { label: 'Link tải MLBB', url: 'https://gamingfixlag-spec.github.io/fpsfix-modulekernelsu.com/#latest' }
-  ],
-  'HYPERION CPU BOOST': [
-    { label: 'Link tải Hyperion', url: 'https://link4sub.com/xatg8jpe'}
-  ],
-  'LIEN QUAN MOBILE ENABLE 120 FPS': [
-    { label: 'Link tải LQM', url: 'https://link4sub.com/a96neqf4' }
-  ]
-  // Thêm tên module khác tại đây...
-};
-const getModuleLinks = (m) => {
-  if (Array.isArray(m.links) && m.links.length) return m.links;
-  if (MODULE_LINKS[m.name] && MODULE_LINKS[m.name].length) return MODULE_LINKS[m.name];
-  return [{ label: 'Tải Xuống', url: m.zip || DEFAULT_ZIP }];
-};
+const DEFAULT_ZIP='https://link4sub.com/xatg8jpe';
+const LIEN_QUAN_MOBILE_ENABLE_120_FPS='https://link4sub.com/a96neqf4';
 const G={magisk:'Magisk & KernelSU',apatch:'Module APatch',ax:'Plugin AxManager',nonroot:'Công cụ không root'};
 let cats=[['Module Hiệu Năng','magisk'],['Tối Ưu Pin','magisk'],['Module Chơi Game','magisk'],['Tăng Cường Âm Thanh','magisk'],['Tối Ưu Mạng','magisk'],['Tối Ưu Hệ Thống','apatch'],['Tinh Chỉnh CPU & GPU','apatch'],['Script Tùy Chỉnh','apatch'],['GPU Engine','ax'],['Công Cụ Pin','ax'],['Performance Engine','ax'],['Ứng Dụng Shizuku','nonroot'],['Tiện Ích Android','nonroot'],['Quản Lý Hệ Thống','nonroot']];
 const col=['#0a84c6,#05507a','#38bdf8,#0a5a85','#0e6ba8,#021b2b','#1aa3d9,#03304a'];
@@ -239,7 +218,7 @@ const save=()=>{try{localStorage.setItem('am_ver',DATA_VER);localStorage.setItem
 const avatar=m=>m.img?`<img class="av" src="${esc(m.img)}" alt="" onerror="this.outerHTML='<div class=&quot;av&quot; style=&quot;background:#0a84c6&quot;>${esc(m.name[0])}</div>'">`:`<div class="av" style="background:linear-gradient(135deg,${col[m.id%4].split(',')[0]},${col[m.id%4].split(',')[1]})">${esc(m.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</div>`;
 const d=(n)=>{const t=new Date();t.setDate(t.getDate()-n);return t.toISOString().slice(0,10)};
 const seed=[
-['LIEN QUAN MOBILE ENABLE 120 FPS','v1.0','Kích Hoạt 120 Fps',['magisk','kernelsu'],11,1,22400,'Kích hoạt 120 fps cho liên quân mobile trên các thiết bị.',DEFAULT_ZIP],
+['LIEN QUAN MOBILE ENABLE 120 FPS','v1.0','Kích Hoạt 120 Fps',['magisk','kernelsu'],11,1,22400,'Kích hoạt 120 fps cho liên quân mobile trên các thiết bị.',LIEN_QUAN_MOBILE_ENABLE_120_FPS],
 ['MARBLE TURBO BOOST V2','v2.4','Module Hiệu Năng',['magisk','kernelsu'],11,1,48200,'Tinh chỉnh bộ lập lịch (scheduler) và tham số I/O để hiệu năng hằng ngày mượt mà hơn.',DEFAULT_ZIP],
 ['MLBB OPTIMIZER','v1.9','Module Chơi Game',['magisk','kernelsu','apatch'],10,3,91500,'Ổn định nhịp khung hình và giảm tải nền khi chơi game.',DEFAULT_ZIP],
 ['ATOMIC BOOSTER','v3.1','Module Hiệu Năng',['magisk','apatch'],12,5,37800,'Tinh chỉnh nhẹ lúc khởi động giúp quản lý RAM và mở ứng dụng nhanh hơn.',DEFAULT_ZIP],
@@ -248,7 +227,7 @@ const seed=[
 ['FPS UNLOCKER','v2.0','Module Chơi Game',['magisk','kernelsu'],13,15,64100,'Gỡ giới hạn tốc độ khung hình trên các game và màn hình được hỗ trợ.',DEFAULT_ZIP],
 ['GAME TURBO ENGINE','v1.6','GPU Engine',['ax'],11,20,18900,'Bộ điều chỉnh GPU theo từng game dành cho AxManager.',DEFAULT_ZIP],
 ['KERNEL PERFORMANCE','v5.2','Tối Ưu Hệ Thống',['apatch','kernelsu'],12,26,53000,'Các cấu hình tham số kernel tối ưu độ trễ, thông lượng và nhiệt độ.',DEFAULT_ZIP]
-].map((a,i)=>({id:i+1,name:a[0],ver:a[1],cat:a[2],root:a[3],android:a[4],date:d(a[5]),dl:a[6],desc:a[7],author:['PulseDev','NovaLabs','AtomTeam','Hyperion','VoltCraft','FrameLab','AxForge','KernelWorks'][i],devices:['Dòng Snapdragon 7/8','MediaTek Dimensity','Hầu hết thiết bị ARM64','Dòng Snapdragon 8'][i%4],github:'https://github.com',zip:a[8]||DEFAULT_ZIP,img:''}));
+].map((a,i)=>({id:i+1,name:a[0],ver:a[1],cat:a[2],root:a[3],android:a[4],date:d(a[5]),dl:a[6],desc:a[7],author:['PulseDev','NovaLabs','AtomTeam','Hyperion','VoltCraft','FrameLab','AxForge','KernelWorks'][i],devices:['Dòng Snapdragon 7/8','MediaTek Dimensity','Hầu hết thiết bị ARM64','Dòng Snapdragon 8'][i%4],github:'https://github.com',zip:a[8]||DEFAULT_ZIP || LIEN_QUAN_MOBILE_ENABLE_120_FPS,img:''}));
 try{
   const ver=localStorage.getItem('am_ver');
   if(ver!==DATA_VER){
