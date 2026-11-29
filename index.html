@@ -176,7 +176,7 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
     <div><div class="logo" style="color:#e8f4fb"><b>A</b>ANDROID MODULE</div><p style="margin-top:10px;max-width:36ch;font-size:.9rem">Trung tâm dành cho nhà phát triển với các module Magisk, KernelSU, APatch và AxManager, cùng các công cụ không cần root.</p></div>
     <div><h4>Liên kết nhanh</h4><a href="#home">Trang chủ</a><a href="#latest">Bản phát hành mới nhất</a><a href="#cats">Danh mục</a><a href="#faq">Câu hỏi thường gặp</a></div>
     <div><h4>Danh mục</h4><a href="#cats" data-g="magisk">Magisk &amp; KernelSU</a><a href="#cats" data-g="apatch">APatch</a><a href="#cats" data-g="ax">AxManager</a><a href="#cats" data-g="nonroot">Không root</a></div>
-    <div><h4>Liên hệ</h4><a href="https://github.com" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@androidmodule.example">contact@androidmodule.example</a><a href="#" data-leg="Chính sách quyền riêng tư">Chính sách quyền riêng tư</a><a href="#" data-leg="Tuyên bố miễn trừ trách nhiệm">Tuyên bố miễn trừ trách nhiệm</a><a href="#" data-leg="Điều khoản dịch vụ">Điều khoản dịch vụ</a></div>
+    <div><h4>Liên hệ</h4><a href="https://github.com" target="_blank" rel="noopener">GitHub</a><a href="gamingfixlag@gmail.com">contact@androidmodule.example</a><a href="#" data-leg="Chính sách quyền riêng tư">Chính sách quyền riêng tư</a><a href="#" data-leg="Tuyên bố miễn trừ trách nhiệm">Tuyên bố miễn trừ trách nhiệm</a><a href="#" data-leg="Điều khoản dịch vụ">Điều khoản dịch vụ</a></div>
   </div>
   <p class="copy">© 2026 Android Module. Bạn tự chịu rủi ro khi can thiệp thiết bị. Mọi module đều thuộc bản quyền của tác giả tương ứng.</p>
 </div></footer>
@@ -205,7 +205,26 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const DATA_VER='2026-11-29-v2';
-const DEFAULT_ZIP='https://link4sub.com/a96neqf4a96neqf4';
+const DEFAULT_ZIP='';
+// Gắn link riêng cho từng module theo đúng tên (`name`)
+const MODULE_LINKS = {
+  'MARBLE TURBO BOOST V2': [
+    { label: 'Link 1 (Marble)', url: '' },
+    { label: 'Link 2 (Dự phòng)', url: '' }
+  ],
+  'MLBB OPTIMIZER': [
+    { label: 'Link tải MLBB', url: '' }
+  ]
+  'HYPERION CPU BOOST': [
+    { label: 'Link tải Hyperion', url: 'https://link4sub.com/xatg8jpe'}
+  ],
+  // Thêm tên module khác tại đây...
+};
+const getModuleLinks = (m) => {
+  if (Array.isArray(m.links) && m.links.length) return m.links;
+  if (MODULE_LINKS[m.name] && MODULE_LINKS[m.name].length) return MODULE_LINKS[m.name];
+  return [{ label: 'Tải Xuống', url: m.zip || DEFAULT_ZIP }];
+};
 const G={magisk:'Magisk & KernelSU',apatch:'Module APatch',ax:'Plugin AxManager',nonroot:'Công cụ không root'};
 let cats=[['Module Hiệu Năng','magisk'],['Tối Ưu Pin','magisk'],['Module Chơi Game','magisk'],['Tăng Cường Âm Thanh','magisk'],['Tối Ưu Mạng','magisk'],['Tối Ưu Hệ Thống','apatch'],['Tinh Chỉnh CPU & GPU','apatch'],['Script Tùy Chỉnh','apatch'],['GPU Engine','ax'],['Công Cụ Pin','ax'],['Performance Engine','ax'],['Ứng Dụng Shizuku','nonroot'],['Tiện Ích Android','nonroot'],['Quản Lý Hệ Thống','nonroot']];
 const col=['#0a84c6,#05507a','#38bdf8,#0a5a85','#0e6ba8,#021b2b','#1aa3d9,#03304a'];
@@ -218,7 +237,7 @@ const avatar=m=>m.img?`<img class="av" src="${esc(m.img)}" alt="" onerror="this.
 const d=(n)=>{const t=new Date();t.setDate(t.getDate()-n);return t.toISOString().slice(0,10)};
 const seed=[
 ['MARBLE TURBO BOOST V2','v2.4','Module Hiệu Năng',['magisk','kernelsu'],11,1,48200,'Tinh chỉnh bộ lập lịch (scheduler) và tham số I/O để hiệu năng hằng ngày mượt mà hơn.',DEFAULT_ZIP],
-['MLBB OPTIMIZER','v1.9','Module Chơi Game',['magisk','kernelsu','apatch'],10,3,91500,'Ổn định nhịp khung hình và giảm tải nền khi chơi game.',DEFAULT_ZIP],
+['MLBB OPTIMIZER','v1.9','Module Chơi Game',['magisk','kernelsu','apatch'],10,3,91500,'Ổn định nhịp khung hình và giảm tải nền khi chơi game.'.DEFAULT_ZIP],
 ['ATOMIC BOOSTER','v3.1','Module Hiệu Năng',['magisk','apatch'],12,5,37800,'Tinh chỉnh nhẹ lúc khởi động giúp quản lý RAM và mở ứng dụng nhanh hơn.',DEFAULT_ZIP],
 ['HYPERION CPU BOOST','v1.3','Tinh Chỉnh CPU & GPU',['apatch','kernelsu'],12,8,22400,'Hồ sơ bộ điều chỉnh CPU thích ứng với tệp cấu hình đơn giản.',DEFAULT_ZIP],
 ['BATTERY SAVER PRO','v4.0','Tối Ưu Pin',['magisk','kernelsu','apatch'],10,12,76300,'Tinh chỉnh chế độ nghỉ sâu và kiểm soát wakelock để kéo dài thời lượng pin.',DEFAULT_ZIP],
