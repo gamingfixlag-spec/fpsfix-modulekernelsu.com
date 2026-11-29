@@ -112,6 +112,12 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ocean);color:#fff;padding:12px 20px;border-radius:12px;z-index:90;transition:transform .3s;font-weight:600}#toast.on{transform:translate(-50%,0)}
 #top{position:fixed;right:18px;bottom:22px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}#top.on{opacity:1;pointer-events:auto}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.zip-list{display:grid;gap:8px;margin-top:12px}
+.zip-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;flex-wrap:wrap}
+.zip-item small{color:var(--mut);display:block;font-size:.76rem;word-break:break-all}
+.zip-builder{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.zip-row{display:grid;grid-template-columns:1fr 2fr auto;gap:8px;margin-bottom:8px}
+@media(max-width:560px){.zip-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -189,6 +195,13 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
 <button class="ic btn p" id="top" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
 <div id="toast" role="status"></div>
 
+<div class="modal" id="lm"><div class="box"><button class="ic x" data-close aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="lm_title">Chọn link tải xuống</h2>
+  <p class="sub" id="lm_sub" style="margin-bottom:14px"></p>
+  <div class="zip-list" id="lm_list"></div>
+</div></div>
+
+
 <div id="so"><div class="in"><input id="si" placeholder="Tìm module… (Nhấn Esc để đóng)" aria-label="Khung tìm kiếm"><div id="sr"></div></div></div>
 
 <div class="modal" id="dm"><div class="box"><button class="ic x" data-close aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="dc"></div></div></div>
@@ -217,7 +230,13 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
     <div class="fr"><select id="f_c"></select><select id="f_r"><option value="magisk">Magisk</option><option value="kernelsu">KernelSU</option><option value="apatch">APatch</option><option value="ax">AxManager</option><option value="none">Không cần root</option></select></div>
     <div class="fr"><input id="f_a" placeholder="Android tối thiểu, ví dụ: 11" type="number" min="5" max="16"><input id="f_i" placeholder="Đường dẫn ảnh đại diện (không bắt buộc)"></div>
     <div class="fr"><input id="f_author" placeholder="Tác giả (mặc định: GamingFixLag)"><input id="f_dev" placeholder="Thiết bị hỗ trợ (mặc định: Most ARM64 devices)"></div>
-    <input id="f_z" placeholder="Liên kết tải tệp ZIP" style="margin-bottom:10px">
+    <div class="zip-builder">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+        <span style="font-size:.86rem;font-weight:600;color:var(--surf)">Danh sách link tải ZIP (kèm nhãn tên riêng)</span>
+        <button type="button" class="btn sm" id="add_zip_row_btn">+ Thêm link ZIP</button>
+      </div>
+      <div id="zip_rows_box"></div>
+    </div>
     <textarea id="f_d" placeholder="Mô tả ngắn"></textarea>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="f_s">Lưu module lên Database</button><button class="btn" id="f_x">Xóa biểu mẫu</button></div>
 
@@ -272,6 +291,26 @@ function updateAdminUI(){
 }
 
 // Chuẩn hóa bản ghi từ Supabase sang object giao diện
+function normalizeLinks(row){
+  const list = [];
+  if(Array.isArray(row.download_links)){
+    row.download_links.forEach((item, idx) => {
+      if(item && typeof item === 'object' && item.url && String(item.url).trim() && String(item.url).trim() !== '#'){
+        list.push({
+          label: (item.label && String(item.label).trim()) || `Link tải ${idx + 1}`,
+          url: String(item.url).trim()
+        });
+      }
+    });
+  }
+  if(!list.length && row.download_url && String(row.download_url).trim() && String(row.download_url).trim() !== '#'){
+    String(row.download_url).split(/[\n,]+/).map(s=>s.trim()).filter(u=>u && u !== '#').forEach((u, idx) => {
+      list.push({ label: `Link tải ${idx + 1}`, url: u });
+    });
+  }
+  return list;
+}
+
 function mapModuleRow(row){
   let rootArr = ['kernelsu'];
   if(Array.isArray(row.root_solutions) && row.root_solutions.length){
@@ -279,6 +318,7 @@ function mapModuleRow(row){
   } else if(typeof row.root_solution === 'string' && row.root_solution.trim()){
     rootArr = row.root_solution.split(',').map(s=>s.trim().toLowerCase());
   }
+  const links = normalizeLinks(row);
   return {
     id: row.id,
     name: row.name || 'Unnamed Module',
@@ -292,9 +332,44 @@ function mapModuleRow(row){
     author: row.author || 'GamingFixLag',
     devices: row.devices || 'Most ARM64 devices',
     github: row.github_url || 'https://github.com',
-    zip: row.download_url || '#',
+    zip: links.length ? links[0].url : (row.download_url || '#'),
+    links: links,
     img: row.image_url || ''
   };
+}
+
+function renderZipBuilderRows(items = []){
+  const box = $('#zip_rows_box');
+  if(!box) return;
+  const rows = items.length ? items : [{ label: 'Link chính (ZIP)', url: '' }];
+  box.innerHTML = rows.map(item => `
+    <div class="zip-row">
+      <input class="z_lbl" placeholder="Nhãn link (VD: Google Drive, GitHub)" value="${esc(item.label || '')}">
+      <input class="z_url" placeholder="https://...file.zip" value="${esc(item.url || '')}">
+      <button type="button" class="btn sm danger rm_zip_row_btn" title="Xóa dòng link">Xóa</button>
+    </div>
+  `).join('');
+  box.querySelectorAll('.rm_zip_row_btn').forEach(btn => {
+    btn.onclick = () => {
+      if(box.querySelectorAll('.zip-row').length > 1){
+        btn.closest('.zip-row').remove();
+      } else {
+        btn.closest('.zip-row').querySelectorAll('input').forEach(inp => inp.value = '');
+      }
+    };
+  });
+}
+
+function collectZipBuilderRows(){
+  const res = [];
+  $$('#zip_rows_box .zip-row').forEach((row, idx) => {
+    const lbl = row.querySelector('.z_lbl')?.value.trim() || '';
+    const url = row.querySelector('.z_url')?.value.trim() || '';
+    if(url){
+      res.push({ label: lbl || `Link tải ${idx + 1}`, url });
+    }
+  });
+  return res;
 }
 
 // Tải danh mục từ Supabase
@@ -376,46 +451,131 @@ function detail(id){
   <h4>Nhật ký thay đổi</h4><ul><li>${esc(m.ver)}: cải thiện độ ổn định và cập nhật cấu hình mặc định.</li><li>Tối ưu tương thích trên Android ${m.android}+.</li></ul>
   <h4>Ảnh chụp màn hình</h4><div class="shots">${[0,1,2].map(i=>`<i style="background:linear-gradient(160deg,${col[(hashIdx(m.id)+i)%4].split(',')[0]},#000)">${['Bảng điều khiển','Cấu hình','Trạng thái'][i]}</i>`).join('')}</div>
   <h4>Lệnh cài đặt</h4><code id="cmd">${esc(cmd)}</code>
-  <div style="margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-    <div style="min-width:0;flex:1;font-size:.84rem">
-      <small style="color:var(--mut);display:block">Liên kết tải xuống (ZIP / Drive / GitHub Release)</small>
-      <span style="color:var(--surf);word-break:break-all">${esc(m.zip && m.zip!=='#' ? m.zip : 'Chưa cập nhật liên kết tải')}</span>
+  <div id="detail_zip_box" style="margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <strong style="font-size:.86rem">Danh sách link tải ZIP (${(m.links||[]).length})</strong>
+      ${isAdmin()
+        ? `<div style="display:flex;gap:6px;flex-wrap:wrap">
+             <button type="button" class="btn sm" id="quick_add_zip_toggle" data-mid="${esc(m.id)}">+ Thêm link nhanh</button>
+             <button type="button" class="btn sm" data-edit="${esc(m.id)}" onclick="$('#dm').classList.remove('on');openAdmin()">Sửa trong bảng quản trị</button>
+           </div>`
+        : ''}
     </div>
-    ${isAdmin() ? `<button class="btn sm" data-zipedit="${esc(m.id)}">Thay link tải ZIP</button>` : ''}
+    ${isAdmin() ? `
+      <div id="quick_add_zip_form" style="display:none;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px">
+        <div class="fr" style="margin-bottom:8px">
+          <input id="qz_label" placeholder="Nhãn link (VD: Google Drive, Mirror 2)">
+          <input id="qz_url" placeholder="https://...file.zip">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn p sm" id="qz_save_btn" data-mid="${esc(m.id)}">Lưu link mới</button>
+          <button type="button" class="btn sm" id="qz_cancel_btn">Hủy</button>
+        </div>
+      </div>
+    ` : ''}
+    ${(m.links && m.links.length)
+      ? `<div class="zip-list">${m.links.map((lk, i) => `
+          <div class="zip-item">
+            <div style="min-width:0;flex:1">
+              <strong style="font-size:.88rem;color:var(--surf)">${esc(lk.label || ('Link tải ' + (i+1)))}</strong>
+              <small>${esc(lk.url)}</small>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="btn p sm" data-openlink="${esc(m.id)}" data-url="${esc(lk.url)}">Tải link này</button>
+              ${isAdmin() ? `
+                <button type="button" class="btn sm" data-editzipidx="${i}" data-mid="${esc(m.id)}">Sửa link</button>
+                <button type="button" class="btn sm danger" data-delzipidx="${i}" data-mid="${esc(m.id)}">Xóa link</button>
+              ` : ''}
+            </div>
+          </div>
+        `).join('')}</div>`
+      : `<span style="color:var(--mut);font-size:.84rem">Chưa cập nhật liên kết tải ZIP.</span>`
+    }
   </div>
   <div class="acts" style="margin-top:12px;flex-wrap:wrap"><button class="btn p" data-dl="${esc(m.id)}">Tải tệp ZIP</button><button class="btn" id="cc">Sao chép lệnh cài đặt</button><button class="btn" id="cl" data-id="${esc(m.id)}">Sao chép liên kết</button><a class="btn" href="${esc(m.github)}" target="_blank" rel="noopener">GitHub</a></div>`;
   $('#dm').classList.add('on');history.replaceState(null,'','#module-'+m.id);
   $('#cc').onclick=()=>copy(cmd,'Đã sao chép lệnh');
   $('#cl').onclick=()=>copy(location.href.split('#')[0]+'#module-'+m.id,'Đã sao chép liên kết');
+  if(isAdmin()){
+    const toggleBtn = $('#quick_add_zip_toggle');
+    const formBox = $('#quick_add_zip_form');
+    const cancelBtn = $('#qz_cancel_btn');
+    const saveBtn = $('#qz_save_btn');
+    if(toggleBtn && formBox){
+      toggleBtn.onclick = () => {
+        formBox.style.display = formBox.style.display === 'none' ? 'block' : 'none';
+        if(formBox.style.display === 'block') $('#qz_label')?.focus();
+      };
+    }
+    if(cancelBtn && formBox){
+      cancelBtn.onclick = () => { formBox.style.display = 'none'; };
+    }
+    if(saveBtn){
+      saveBtn.onclick = async () => {
+        const lbl = ($('#qz_label')?.value || '').trim();
+        const url = ($('#qz_url')?.value || '').trim();
+        if(!url){ toast('Vui lòng nhập đường dẫn tải ZIP'); return; }
+        const nextLinks = [...(m.links || []), { label: lbl || `Link tải ${(m.links||[]).length + 1}`, url }];
+        const { error } = await sb.from('modules').update({
+          download_links: nextLinks,
+          download_url: nextLinks[0].url
+        }).eq('id', m.id);
+        if(error){ toast('Lỗi lưu link ZIP: ' + error.message); return; }
+        toast('Đã thêm link tải ZIP mới!');
+        await fetchModules();
+        detail(m.id);
+      };
+    }
+  }
 }
 
 function copy(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Sao chép thất bại')}a.remove()})}
 
-async function download(id){
-  const m=mods.find(x=>String(x.id)===String(id));if(!m)return;
+function triggerLinkDownload(m, url){
   m.dl++;
   stats();
-  // Gọi RPC tăng lượt tải nếu đã tạo hàm increment_downloads trên Supabase
   sb.rpc('increment_downloads', { row_id: m.id }).then(()=>{});
-  if(m.zip && m.zip!=='#'){
-    window.open(m.zip,'_blank','noopener');
-  } else {
-    const b=new Blob([`${m.name} ${m.ver}\nChưa gắn link tải ZIP thực tế cho module này.\n`],{type:'text/plain'});
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(b);
-    a.download=m.name.toLowerCase().replace(/\s+/g,'-')+'-info.txt';
-    a.click();
+  window.open(url, '_blank', 'noopener');
+  toast('Bắt đầu tải xuống: ' + m.name);
+}
+
+async function download(id){
+  const m=mods.find(x=>String(x.id)===String(id));if(!m)return;
+  const links = m.links && m.links.length ? m.links : (m.zip && m.zip !== '#' ? [{ label: 'Link tải chính', url: m.zip }] : []);
+  if(links.length > 1){
+    $('#lm_title').textContent = 'Tải xuống: ' + m.name;
+    $('#lm_sub').textContent = `Phiên bản ${m.ver} — Chọn một trong ${links.length} liên kết tải bên dưới:`;
+    $('#lm_list').innerHTML = links.map((lk, i) => `
+      <div class="zip-item">
+        <div style="min-width:0;flex:1">
+          <strong style="font-size:.9rem;color:var(--surf)">${esc(lk.label || ('Link tải ' + (i+1)))}</strong>
+          <small>${esc(lk.url)}</small>
+        </div>
+        <button class="btn p sm" data-openlink="${esc(m.id)}" data-url="${esc(lk.url)}">Mở link</button>
+      </div>
+    `).join('');
+    $('#lm').classList.add('on');
+    return;
   }
-  toast('Bắt đầu tải xuống: '+m.name);
+  if(links.length === 1){
+    triggerLinkDownload(m, links[0].url);
+    return;
+  }
+  const b=new Blob([`${m.name} ${m.ver}\nChưa gắn link tải ZIP thực tế cho module này.\n`],{type:'text/plain'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);
+  a.download=m.name.toLowerCase().replace(/\s+/g,'-')+'-info.txt';
+  a.click();
+  toast('Module chưa có link ZIP: '+m.name);
 }
 
 function closeAll(){$$('.modal,#so').forEach(x=>x.classList.remove('on'));if(location.hash.startsWith('#module-'))history.replaceState(null,'','#latest')}
 
 function adminList(){
   $('#al').innerHTML=mods.map(m=>{
-    const hasLink = m.zip && m.zip !== '#';
-    const linkBadge = hasLink
-      ? `<a href="${esc(m.zip)}" target="_blank" rel="noopener" style="color:var(--surf);font-size:.78rem;display:block;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.zip)}</a>`
+    const lks = m.links && m.links.length ? m.links : [];
+    const linkBadge = lks.length
+      ? `<span style="color:var(--surf);font-size:.78rem;display:block">${lks.length} link: ${lks.map(x=>esc(x.label)).join(', ')}</span>`
       : `<span style="color:#f87171;font-size:.78rem;display:block">Chưa gắn link tải ZIP</span>`;
     return `<div>
       <div style="min-width:0;flex:1">
@@ -441,6 +601,7 @@ function clearForm(){
   ['n','v','a','i','z','d','author','dev'].forEach(k=>{if($('#f_'+k))$('#f_'+k).value=''});
   $('#at').textContent='Bảng quản trị Module';
   $('#f_s').textContent='Lưu module lên Database';
+  renderZipBuilderRows([{ label: 'Link chính (ZIP)', url: '' }]);
 }
 
 // Xử lý đăng nhập / đăng xuất Admin
@@ -474,10 +635,51 @@ $('#adm_logout_btn').onclick = async () => {
 };
 
 document.addEventListener('click', async e=>{
-  const t=e.target.closest('[data-view],[data-dl],[data-g],[data-cat],[data-zipedit],[data-edit],[data-del],[data-close],[data-leg]');
+  const t=e.target.closest('[data-view],[data-dl],[data-openlink],[data-editzipidx],[data-delzipidx],[data-g],[data-cat],[data-zipedit],[data-edit],[data-del],[data-close],[data-leg]');
   if(!t){if(e.target.classList.contains('modal')||e.target.id=='so')closeAll();return}
   const D=t.dataset;
   if(D.view)detail(D.view);
+  else if(D.openlink){
+    const m=mods.find(x=>String(x.id)===String(D.openlink));
+    if(m && D.url){ triggerLinkDownload(m, D.url); $('#lm').classList.remove('on'); }
+  }
+  else if(D.editzipidx !== undefined && D.mid){
+    if(!isAdmin()){ toast('Vui lòng đăng nhập Admin'); openAdmin(); return; }
+    const m=mods.find(x=>String(x.id)===String(D.mid));
+    if(!m || !Array.isArray(m.links)) return;
+    const idx = Number(D.editzipidx);
+    const cur = m.links[idx];
+    if(!cur) return;
+    const newLabel = prompt('Nhập nhãn tên link mới:', cur.label);
+    if(newLabel === null) return;
+    const newUrl = prompt('Nhập URL link tải ZIP mới:', cur.url);
+    if(newUrl === null || !newUrl.trim()) return;
+    const nextLinks = m.links.map((item, i) => i === idx ? { label: newLabel.trim() || `Link tải ${i+1}`, url: newUrl.trim() } : item);
+    const { error } = await sb.from('modules').update({
+      download_links: nextLinks,
+      download_url: nextLinks[0].url
+    }).eq('id', m.id);
+    if(error){ toast('Lỗi cập nhật link: ' + error.message); return; }
+    toast('Đã cập nhật link tải ZIP!');
+    await fetchModules();
+    if($('#dm').classList.contains('on')) detail(m.id);
+  }
+  else if(D.delzipidx !== undefined && D.mid){
+    if(!isAdmin()){ toast('Vui lòng đăng nhập Admin'); openAdmin(); return; }
+    const m=mods.find(x=>String(x.id)===String(D.mid));
+    if(!m || !Array.isArray(m.links)) return;
+    const idx = Number(D.delzipidx);
+    if(!confirm('Xóa link "' + (m.links[idx]?.label || '') + '" khỏi module này?')) return;
+    const nextLinks = m.links.filter((_, i) => i !== idx);
+    const { error } = await sb.from('modules').update({
+      download_links: nextLinks,
+      download_url: nextLinks.length ? nextLinks[0].url : '#'
+    }).eq('id', m.id);
+    if(error){ toast('Lỗi xóa link: ' + error.message); return; }
+    toast('Đã xóa link tải ZIP!');
+    await fetchModules();
+    if($('#dm').classList.contains('on')) detail(m.id);
+  }
   else if(D.dl)download(D.dl);
   else if(D.cat){$('#fg').value='';go('',D.cat)}
   else if(D.g!==undefined){e.preventDefault();const g=D.g;$('#nav').classList.remove('open');if(g=='kernelsu'){go('magisk','');$('#fr').value='kernelsu';render()}else{$('#fr').value='';go(g,'')}}
@@ -505,7 +707,7 @@ document.addEventListener('click', async e=>{
     $('#f_i').value=m.img;
     $('#f_author').value=m.author;
     $('#f_dev').value=m.devices;
-    $('#f_z').value=m.zip=='#'?'':m.zip;
+    renderZipBuilderRows(m.links && m.links.length ? m.links : (m.zip && m.zip !== '#' ? [{ label: 'Link tải 1', url: m.zip }] : []));
     $('#f_d').value=m.desc;
     $('#at').textContent='Chỉnh sửa module';
     $('#f_s').textContent='Cập nhật lên Database';
@@ -538,7 +740,8 @@ $('#f_s').onclick = async () => {
     image_url: $('#f_i').value.trim(),
     author: $('#f_author').value.trim() || 'GamingFixLag',
     devices: $('#f_dev').value.trim() || 'Most ARM64 devices',
-    download_url: $('#f_z').value.trim() || '#',
+    download_links: collectZipBuilderRows(),
+    download_url: (collectZipBuilderRows()[0]?.url) || '#',
     description: $('#f_d').value.trim() || 'Chưa có mô tả.'
   };
 
@@ -563,6 +766,15 @@ $('#f_s').onclick = async () => {
   await fetchModules();
 };
 
+$('#add_zip_row_btn').onclick = () => {
+  const drafts = [];
+  $$('#zip_rows_box .zip-row').forEach(r => drafts.push({
+    label: r.querySelector('.z_lbl')?.value || '',
+    url: r.querySelector('.z_url')?.value || ''
+  }));
+  drafts.push({ label: '', url: '' });
+  renderZipBuilderRows(drafts);
+};
 $('#f_x').onclick=clearForm;
 
 // Thêm danh mục lên Supabase
@@ -580,6 +792,7 @@ $('#ncb').onclick = async () => {
   }
   $('#nc').value='';
   toast('Đã thêm danh mục mới!');
+  renderZipBuilderRows();
   await fetchCategories();
 };
 
