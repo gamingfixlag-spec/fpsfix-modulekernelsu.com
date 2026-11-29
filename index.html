@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#000;--bg2:#04131d;--card:#071a27;--line:#0e3550;--tx:#e8f4fb;--mut:#8fb3c9;--ocean:#0a84c6;--surf:#38bdf8;--deep:#05507a;--sh:0 8px 28px rgba(0,0,0,.55);color-scheme:dark}
 :root[data-theme=light]{--bg:#f2f7fa;--bg2:#e3eef5;--card:#fff;--line:#c9dce8;--tx:#05121b;--mut:#44667b;--ocean:#0a76b0;--surf:#0a84c6;--deep:#0a5a85;--sh:0 8px 24px rgba(5,40,70,.12);color-scheme:light}
@@ -25,11 +26,13 @@ h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-.02em;margin
 .btn:hover{transform:translateY(-2px);border-color:var(--surf)}
 .btn.p{background:linear-gradient(135deg,var(--ocean),var(--deep));border-color:transparent;color:#fff}
 .btn.sm{padding:7px 12px;font-size:.84rem}
+.btn.danger{border-color:#7f1d1d;color:#fca5a5}
+.btn.danger:hover{border-color:#ef4444;background:rgba(239,68,68,.12)}
 #loader{position:fixed;inset:0;background:#000;z-index:99;display:grid;place-items:center;transition:opacity .4s}
 #loader i{width:44px;height:44px;border:4px solid #0e3550;border-top-color:#38bdf8;border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:18px;height:64px}
+.nav{display:flex;align-items:center;gap:14px;height:64px}
 .logo{font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:9px;white-space:nowrap}
 .logo b{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--surf),var(--deep));display:grid;place-items:center;color:#fff;font-size:.9rem}
 nav{display:flex;gap:2px;margin-left:auto;align-items:center}
@@ -99,8 +102,10 @@ code{display:block;background:#000;color:#38bdf8;padding:12px;border-radius:10px
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.shots i{aspect-ratio:9/16;border-radius:12px;display:grid;place-items:center;font-style:normal;color:#fff;font-size:.78rem;padding:8px;text-align:center}
 .fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.fr>*{min-width:0}
 @media(max-width:560px){.fr{grid-template-columns:1fr}}
+.box input{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
 textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;min-height:70px}
 .al{display:grid;gap:6px;margin-top:14px;max-height:220px;overflow:auto}.al div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:.88rem}
+.auth-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:.86rem}
 #so{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:70;display:none;padding:12vh 16px}#so.on{display:block}
 #so .in{max-width:640px;margin:auto}#so input{width:100%;font-size:1.2rem;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--surf);outline:0}
 #sr{margin-top:12px;display:grid;gap:8px}#sr a{background:var(--card);border:1px solid var(--line);padding:12px 14px;border-radius:12px;cursor:pointer;display:flex;justify-content:space-between}
@@ -118,7 +123,7 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
     <a href="#home" class="on">Trang chủ</a><a href="#latest" data-g="magisk">Module Magisk</a><a href="#latest" data-g="kernelsu">KernelSU</a><a href="#latest" data-g="apatch">APatch</a><a href="#latest" data-g="ax">AxManager</a><a href="#latest" data-g="nonroot">Ứng dụng Shizuku</a><a href="#faq">Hướng dẫn</a><a href="#community">Giới thiệu</a>
   </nav>
   <button class="ic" id="sbtn" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
-  <button class="btn p sm hide-m" id="sub1">Gửi module</button>
+  <button class="btn p sm hide-m" id="sub1">Quản trị / Gửi</button>
   <button class="ic" id="theme" aria-label="Chuyển đổi giao diện"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   <button class="ic" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></header>
@@ -157,7 +162,7 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
 <section class="comm" id="community"><div class="wrap">
   <h2>CHIA SẺ DỰ ÁN MÃ NGUỒN MỞ CỦA BẠN</h2>
   <p class="sub">Tham gia cộng đồng nhà phát triển Android và chia sẻ module của bạn với người dùng trên toàn thế giới.</p>
-  <div class="row"><button class="btn p" id="sub3">Gửi module</button><a class="btn" href="https://github.com" target="_blank" rel="noopener">GitHub</a><a class="btn" href="mailto:contact@androidmodule.example">Liên hệ</a></div>
+  <div class="row"><button class="btn p" id="sub3">Gửi module</button><a class="btn" href="https://github.com" target="_blank" rel="noopener">GitHub</a><a class="btn" href="mailto:gamingfixlag@gmail.com">Liên hệ</a></div>
 </div></section>
 
 <section id="faq" style="padding-top:0"><div class="wrap faq">
@@ -167,7 +172,7 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
   <details><summary>APatch là gì?</summary><p>APatch vá kernel để cung cấp quyền root, đồng thời hỗ trợ module KernelPatch và các tập lệnh kiểu Magisk.</p></details>
   <details><summary>Cách cài đặt module Android?</summary><p>Tải tệp ZIP, mở ứng dụng quản lý root (Magisk, KernelSU hoặc APatch), vào mục Module, chọn Cài đặt từ bộ nhớ, chọn tệp ZIP rồi khởi động lại thiết bị.</p></details>
   <details><summary>Module có an toàn không?</summary><p>Chỉ cài đặt các module có mã nguồn mà bạn có thể kiểm tra. Hãy xem liên kết GitHub, đọc nhật ký thay đổi và tạo bản sao lưu để có thể khôi phục nếu thiết bị bị bootloop.</p></details>
-  <details><summary>Làm thế nào để gửi module?</summary><p>Chọn Gửi module, điền tên, phiên bản, danh mục và liên kết tải xuống, sau đó lưu lại. Trong bản demo này, dữ liệu được lưu ngay trên trình duyệt của bạn.</p></details>
+  <details><summary>Làm thế nào để gửi module?</summary><p>Quản trị viên đăng nhập bằng tài khoản Supabase để đăng tải, cập nhật và quản lý module trực tiếp trên cơ sở dữ liệu dùng chung.</p></details>
 </div></section>
 </main>
 
@@ -176,7 +181,7 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
     <div><div class="logo" style="color:#e8f4fb"><b>A</b>ANDROID MODULE</div><p style="margin-top:10px;max-width:36ch;font-size:.9rem">Trung tâm dành cho nhà phát triển và người dùng module Magisk, KernelSU, APatch, AxManager cùng các công cụ không cần root.</p></div>
     <div><h4>Liên kết nhanh</h4><a href="#home">Trang chủ</a><a href="#latest">Module mới nhất</a><a href="#cats">Danh mục</a><a href="#faq">Câu hỏi thường gặp</a></div>
     <div><h4>Danh mục</h4><a href="#cats" data-g="magisk">Magisk &amp; KernelSU</a><a href="#cats" data-g="apatch">APatch</a><a href="#cats" data-g="ax">AxManager</a><a href="#cats" data-g="nonroot">Không cần root</a></div>
-    <div><h4>Liên hệ</h4><a href="https://github.com" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@androidmodule.example">contact@androidmodule.example</a><a href="#" data-leg="Privacy Policy">Chính sách quyền riêng tư</a><a href="#" data-leg="Disclaimer">Tuyên bố miễn trừ trách nhiệm</a><a href="#" data-leg="Terms of Service">Điều khoản dịch vụ</a></div>
+    <div><h4>Liên hệ</h4><a href="https://github.com" target="_blank" rel="noopener">GitHub</a><a href="mailto:gamingfixlag@gmail.com">gamingfixlag@gmail.com</a><a href="#" data-leg="Privacy Policy">Chính sách quyền riêng tư</a><a href="#" data-leg="Disclaimer">Tuyên bố miễn trừ trách nhiệm</a><a href="#" data-leg="Terms of Service">Điều khoản dịch vụ</a></div>
   </div>
   <p class="copy">© 2026 Android Module. Bạn tự chịu trách nhiệm khi tùy chỉnh thiết bị. Tất cả module thuộc quyền sở hữu của tác giả tương ứng.</p>
 </div></footer>
@@ -189,106 +194,263 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
 <div class="modal" id="dm"><div class="box"><button class="ic x" data-close aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="dc"></div></div></div>
 
 <div class="modal" id="am"><div class="box"><button class="ic x" data-close aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <h2 id="at">Gửi module</h2><p class="sub">Bảng quản trị bản demo. Các thay đổi chỉ được lưu trong trình duyệt này.</p>
-  <div class="fr"><input id="f_n" placeholder="Tên module"><input id="f_v" placeholder="Phiên bản, ví dụ: v1.0"></div>
-  <div class="fr"><select id="f_c"></select><select id="f_r"><option value="magisk">Magisk</option><option value="kernelsu">KernelSU</option><option value="apatch">APatch</option><option value="ax">AxManager</option><option value="none">Không cần root</option></select></div>
-  <div class="fr"><input id="f_a" placeholder="Android tối thiểu, ví dụ: 11" type="number" min="5" max="16"><input id="f_i" placeholder="Đường dẫn ảnh đại diện (không bắt buộc)"></div>
-  <input id="f_z" placeholder="Liên kết tải tệp ZIP" style="width:100%;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px">
-  <textarea id="f_d" placeholder="Mô tả ngắn"></textarea>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="f_s">Lưu module</button><button class="btn" id="f_x">Xóa biểu mẫu</button></div>
-  <h4>Danh mục</h4>
-  <div class="fr"><input id="nc" placeholder="Tên danh mục mới"><select id="ng"><option value="magisk">Magisk &amp; KernelSU</option><option value="apatch">APatch</option><option value="ax">AxManager</option><option value="nonroot">Không cần root</option></select></div>
-  <button class="btn sm" id="ncb">Thêm danh mục</button>
-  <h4>Quản lý module</h4><div class="al" id="al"></div>
+  <h2 id="at">Bảng quản trị Module</h2>
+  <p class="sub" style="margin-bottom:16px">Kết nối cơ sở dữ liệu dùng chung Supabase. Chỉ tài khoản quản trị được phép thêm, sửa và xóa dữ liệu.</p>
+
+  <!-- Khung đăng nhập Admin -->
+  <div id="admin-login-box">
+    <div class="fr">
+      <input id="adm_email" type="email" value="gamingfixlag@gmail.com" placeholder="Email quản trị">
+      <input id="adm_pass" type="password" placeholder="Mật khẩu Supabase Admin">
+    </div>
+    <button class="btn p" id="adm_login_btn">Đăng nhập quản trị</button>
+  </div>
+
+  <!-- Khu vực điều khiển chỉ hiển thị khi đã đăng nhập đúng Admin -->
+  <div id="admin-panel-box" style="display:none">
+    <div class="auth-bar">
+      <span>Đang đăng nhập: <strong id="adm_status_email" style="color:var(--surf)"></strong></span>
+      <button class="btn sm danger" id="adm_logout_btn">Đăng xuất</button>
+    </div>
+
+    <div class="fr"><input id="f_n" placeholder="Tên module"><input id="f_v" placeholder="Phiên bản, ví dụ: v1.0"></div>
+    <div class="fr"><select id="f_c"></select><select id="f_r"><option value="magisk">Magisk</option><option value="kernelsu">KernelSU</option><option value="apatch">APatch</option><option value="ax">AxManager</option><option value="none">Không cần root</option></select></div>
+    <div class="fr"><input id="f_a" placeholder="Android tối thiểu, ví dụ: 11" type="number" min="5" max="16"><input id="f_i" placeholder="Đường dẫn ảnh đại diện (không bắt buộc)"></div>
+    <div class="fr"><input id="f_author" placeholder="Tác giả (mặc định: GamingFixLag)"><input id="f_dev" placeholder="Thiết bị hỗ trợ (mặc định: Most ARM64 devices)"></div>
+    <input id="f_z" placeholder="Liên kết tải tệp ZIP" style="margin-bottom:10px">
+    <textarea id="f_d" placeholder="Mô tả ngắn"></textarea>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="f_s">Lưu module lên Database</button><button class="btn" id="f_x">Xóa biểu mẫu</button></div>
+
+    <h4>Thêm danh mục mới</h4>
+    <div class="fr"><input id="nc" placeholder="Tên danh mục mới"><select id="ng"><option value="magisk">Magisk &amp; KernelSU</option><option value="apatch">APatch</option><option value="ax">AxManager</option><option value="nonroot">Không cần root</option></select></div>
+    <button class="btn sm" id="ncb">Thêm danh mục</button>
+
+    <h4>Quản lý module trên Database</h4>
+    <div class="al" id="al"></div>
+  </div>
 </div></div>
 
 <script>
+// ================= CẤU HÌNH SUPABASE =================
+const SUPABASE_URL = 'https://myvukbeiqjxhoukazzxm.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_989kG3Dfa0lSGk4daIR4ow_wD5P1r07';
+const ADMIN_EMAIL = 'gamingfixlag@gmail.com';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const G={magisk:'Magisk & KernelSU',apatch:'Module APatch',ax:'Tiện ích AxManager',nonroot:'Công cụ không cần root'};
-let cats=[['Module hiệu năng','magisk'],['Tối ưu pin','magisk'],['Module chơi game','magisk'],['Tăng cường âm thanh','magisk'],['Tối ưu mạng','magisk'],['Tối ưu hệ thống','apatch'],['Tinh chỉnh CPU & GPU','apatch'],['Tập lệnh tùy chỉnh','apatch'],['Bộ máy GPU','ax'],['Công cụ pin','ax'],['Bộ máy hiệu năng','ax'],['Ứng dụng Shizuku','nonroot'],['Tiện ích Android','nonroot'],['Quản lý hệ thống','nonroot']];
+const defaultCats=[
+  ['Module hiệu năng','magisk'],['Tối ưu pin','magisk'],['Module chơi game','magisk'],['Tăng cường âm thanh','magisk'],['Tối ưu mạng','magisk'],
+  ['Tối ưu hệ thống','apatch'],['Tinh chỉnh CPU & GPU','apatch'],['Tập lệnh tùy chỉnh','apatch'],
+  ['Bộ máy GPU','ax'],['Công cụ pin','ax'],['Bộ máy hiệu năng','ax'],
+  ['Ứng dụng Shizuku','nonroot'],['Tiện ích Android','nonroot'],['Quản lý hệ thống','nonroot']
+];
+let cats=[...defaultCats];
 const col=['#0a84c6,#05507a','#38bdf8,#0a5a85','#0e6ba8,#021b2b','#1aa3d9,#03304a'];
-let mods=[],shown=6,editId=null;
+let mods=[],shown=6,editId=null,currentSession=null;
+
 const gOf=c=>(cats.find(x=>x[0]==c)||[0,'magisk'])[1];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)};
-const save=()=>{try{localStorage.setItem('am_mods',JSON.stringify(mods));localStorage.setItem('am_cats',JSON.stringify(cats))}catch(e){}};
-const avatar=m=>m.img?`<img class="av" src="${esc(m.img)}" alt="" onerror="this.outerHTML='<div class=&quot;av&quot; style=&quot;background:#0a84c6&quot;>${esc(m.name[0])}</div>'">`:`<div class="av" style="background:linear-gradient(135deg,${col[m.id%4].split(',')[0]},${col[m.id%4].split(',')[1]})">${esc(m.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</div>`;
-const d=(n)=>{const t=new Date();t.setDate(t.getDate()-n);return t.toISOString().slice(0,10)};
-const seed=[
-['MARBLE TURBO BOOST V2','v2.4','Performance Modules',['magisk','kernelsu'],11,1,48200,'Tinh chỉnh bộ lập lịch và thông số I/O để cải thiện độ mượt khi sử dụng hằng ngày.'],
-['MLBB OPTIMIZER','v1.9','Gaming Modules',['magisk','kernelsu','apatch'],10,3,91500,'Ổn định nhịp khung hình và giảm tải tác vụ nền khi chơi game.'],
-['ATOMIC BOOSTER','v3.1','Performance Modules',['magisk','apatch'],12,5,37800,'Tinh chỉnh nhẹ khi khởi động để quản lý RAM và tăng tốc độ mở ứng dụng.'],
-['HYPERION CPU BOOST','v1.3','CPU & GPU Tweaks',['apatch','kernelsu'],12,8,22400,'Các cấu hình bộ điều tốc CPU thích ứng thông qua tệp cấu hình đơn giản.'],
-['BATTERY SAVER PRO','v4.0','Battery Optimization',['magisk','kernelsu','apatch'],10,12,76300,'Tinh chỉnh chế độ nghỉ sâu và kiểm soát wakelock để kéo dài thời lượng pin.'],
-['FPS UNLOCKER','v2.0','Gaming Modules',['magisk','kernelsu'],13,15,64100,'Gỡ giới hạn tốc độ khung hình trên các trò chơi và màn hình được hỗ trợ.'],
-['GAME TURBO ENGINE','v1.6','GPU Engine',['ax'],11,20,18900,'Bộ điều khiển GPU với cấu hình riêng cho từng trò chơi dành cho AxManager.'],
-['KERNEL PERFORMANCE','v5.2','System Optimization',['apatch','kernelsu'],12,26,53000,'Các cấu hình thông số kernel được thiết lập sẵn để tối ưu độ trễ, thông lượng và nhiệt độ.']
-].map((a,i)=>({id:i+1,name:a[0],ver:a[1],cat:a[2],root:a[3],android:a[4],date:d(a[5]),dl:a[6],desc:a[7],author:['PulseDev','NovaLabs','AtomTeam','Hyperion','VoltCraft','FrameLab','AxForge','KernelWorks'][i],devices:['Snapdragon 7/8 series','MediaTek Dimensity','Most ARM64 devices','Snapdragon 8 series'][i%4],github:'https://github.com',zip: a[0] === 'MARBLE TURBO BOOST V2' ? 'https://link4sub.com/jmhgkgyd' :'#',img:''}));
-try{const m=JSON.parse(localStorage.getItem('am_mods')),c=JSON.parse(localStorage.getItem('am_cats'));mods=m&&m.length?m:seed;if(c&&c.length)cats=c}catch(e){mods=seed}
-if(!mods.length)mods=seed;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2500)};
+const hashIdx=id=>String(id).split('').reduce((a,c)=>a+c.charCodeAt(0),0)%4;
+const avatar=m=>m.img?`<img class="av" src="${esc(m.img)}" alt="" onerror="this.outerHTML='<div class=&quot;av&quot; style=&quot;background:#0a84c6&quot;>${esc((m.name||'M')[0])}</div>'">`:`<div class="av" style="background:linear-gradient(135deg,${col[hashIdx(m.id)].split(',')[0]},${col[hashIdx(m.id)].split(',')[1]})">${esc((m.name||'M').split(' ').map(w=>w[0]).join('').slice(0,2))}</div>`;
+const todayStr=()=>new Date().toISOString().slice(0,10);
+
+// Kiểm tra quyền Admin
+function isAdmin(){
+  return Boolean(currentSession?.user?.email && currentSession.user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+}
+
+function updateAdminUI(){
+  const ok = isAdmin();
+  $('#admin-login-box').style.display = ok ? 'none' : 'block';
+  $('#admin-panel-box').style.display = ok ? 'block' : 'none';
+  if(ok){
+    $('#adm_status_email').textContent = currentSession.user.email;
+    adminList();
+  }
+}
+
+// Chuẩn hóa bản ghi từ Supabase sang object giao diện
+function mapModuleRow(row){
+  let rootArr = ['kernelsu'];
+  if(Array.isArray(row.root_solutions) && row.root_solutions.length){
+    rootArr = row.root_solutions;
+  } else if(typeof row.root_solution === 'string' && row.root_solution.trim()){
+    rootArr = row.root_solution.split(',').map(s=>s.trim().toLowerCase());
+  }
+  return {
+    id: row.id,
+    name: row.name || 'Unnamed Module',
+    ver: row.version || 'v1.0',
+    cat: row.category || 'Module hiệu năng',
+    root: rootArr,
+    android: Number(row.android_version) || 11,
+    date: row.created_at ? String(row.created_at).slice(0,10) : todayStr(),
+    dl: Number(row.downloads) || 0,
+    desc: row.description || 'Chưa có mô tả.',
+    author: row.author || 'GamingFixLag',
+    devices: row.devices || 'Most ARM64 devices',
+    github: row.github_url || 'https://github.com',
+    zip: row.download_url || '#',
+    img: row.image_url || ''
+  };
+}
+
+// Tải danh mục từ Supabase
+async function fetchCategories(){
+  const { data, error } = await sb.from('categories').select('*').order('created_at', { ascending: true });
+  if(!error && data && data.length){
+    cats = data.map(c => [c.name, c.platform_group || 'magisk']);
+  } else {
+    cats = [...defaultCats];
+  }
+  fillCats();
+  groups();
+}
+
+// Tải danh sách Module dùng chung từ Supabase
+async function fetchModules(){
+  const { data, error } = await sb.from('modules').select('*').order('created_at', { ascending: false });
+  if(error){
+    console.error('Supabase fetch error:', error);
+    toast('Lỗi kết nối database: ' + error.message);
+    return;
+  }
+  mods = (data || []).map(mapModuleRow);
+  groups();
+  render();
+  stats();
+  if(isAdmin()) adminList();
+  if(location.hash.startsWith('#module-')){
+    const targetId = location.hash.slice(8);
+    if(mods.some(x => String(x.id) === targetId)) detail(targetId);
+  }
+}
 
 function filtered(){
   const q=$('#q').value.toLowerCase().trim(),g=$('#fg').value,c=$('#fc').value,a=$('#fa').value,r=$('#fr').value,s=$('#fs').value;
   let l=mods.filter(m=>(!q||(m.name+m.desc+m.cat+m.author).toLowerCase().includes(q))&&(!g||gOf(m.cat)==g)&&(!c||m.cat==c)&&(!a||+m.android<=+a)&&(!r||m.root.includes(r)));
-  return l.sort((x,y)=>s=='pop'?y.dl-x.dl:y.date.localeCompare(x.date)||y.id-x.id);
+  return l.sort((x,y)=>s=='pop'?y.dl-x.dl:y.date.localeCompare(x.date));
 }
+
 function render(){
   const l=filtered();
-  $('#grid').innerHTML=l.slice(0,shown).map(m=>`<article class="card"><div class="top">${avatar(m)}<div><h3>${esc(m.name)}</h3><span class="ver">${esc(m.ver)}</span></div></div><p>${esc(m.desc)}</p><div class="meta"><span class="tag">${esc(m.cat)}</span><span>${esc(m.date)}</span></div><div class="acts"><button class="btn sm" data-view="${m.id}">Xem chi tiết</button><button class="btn p sm" data-dl="${m.id}">Tải xuống</button></div></article>`).join('');
+  $('#grid').innerHTML=l.slice(0,shown).map(m=>`<article class="card"><div class="top">${avatar(m)}<div><h3>${esc(m.name)}</h3><span class="ver">${esc(m.ver)}</span></div></div><p>${esc(m.desc)}</p><div class="meta"><span class="tag">${esc(m.cat)}</span><span>${esc(m.date)}</span></div><div class="acts"><button class="btn sm" data-view="${esc(m.id)}">Xem chi tiết</button><button class="btn p sm" data-dl="${esc(m.id)}">Tải xuống</button></div></article>`).join('');
   $('#empty').style.display=l.length?'none':'block';
   $('#more').parentElement.style.display=l.length>shown?'block':'none';
 }
+
 function fillCats(){
-  const o='<option value="">Tất cả danh mục</option>'+cats.map(c=>`<option>${esc(c[0])}</option>`).join('');
-  $('#fc').innerHTML=o;$('#f_c').innerHTML=o.replace('<option value="">Tất cả danh mục</option>','');
+  const o='<option value="">Tất cả danh mục</option>'+cats.map(c=>`<option value="${esc(c[0])}">${esc(c[0])}</option>`).join('');
+  $('#fc').innerHTML=o;
+  $('#f_c').innerHTML=o.replace('<option value="">Tất cả danh mục</option>','');
 }
+
 function groups(){
   $('#groups').innerHTML=Object.keys(G).map(k=>`<div class="grp"><h3>${G[k]}</h3><ul>${cats.filter(c=>c[1]==k).map(c=>`<li data-cat="${esc(c[0])}"><span>${esc(c[0])}</span><span>${mods.filter(m=>m.cat==c[0]).length}</span></li>`).join('')}</ul><button class="btn sm" data-g="${k}">Xem tất cả</button></div>`).join('');
 }
+
 function stats(){
   const dl=mods.reduce((a,m)=>a+m.dl,0);
-  const v=[['Tổng số module',mods.length+1240],['Tổng lượt tải',dl+1250000],['Thiết bị được hỗ trợ',3600],['Dự án mã nguồn mở',mods.length+860]];
+  const v=[['Tổng số module',mods.length],['Tổng lượt tải',dl],['Thiết bị được hỗ trợ',3600],['Dự án mã nguồn mở',mods.length]];
   $('#stats').innerHTML=v.map(x=>`<div><b data-n="${x[1]}">0</b><span>${x[0]}</span></div>`).join('');
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const n=+e.target.dataset.n,t0=performance.now();(function f(t){const p=Math.min((t-t0)/1400,1);e.target.textContent=Math.floor(n*(1-Math.pow(1-p,3))).toLocaleString()+(p==1?'+':'');if(p<1)requestAnimationFrame(f)})(t0)}));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const n=+e.target.dataset.n,t0=performance.now();(function f(t){const p=Math.min((t-t0)/1200,1);e.target.textContent=Math.floor(n*(1-Math.pow(1-p,3))).toLocaleString()+(p==1 && n>=1000?'+':'');if(p<1)requestAnimationFrame(f)})(t0)}));
   $$('#stats b').forEach(b=>io.observe(b));
 }
+
 function go(g,c){
   $('#fg').value=g||'';$('#fc').value=c||'';shown=6;render();
   document.getElementById('latest').scrollIntoView({behavior:'smooth'});
 }
+
 function detail(id){
-  const m=mods.find(x=>x.id==id);if(!m)return;
+  const m=mods.find(x=>String(x.id)===String(id));if(!m)return;
   const rn={magisk:'Magisk',kernelsu:'KernelSU',apatch:'APatch',ax:'AxManager',none:'Không có'};
   const cmd=`# Magisk / KernelSU / APatch\n# Modules → Install from storage → select ZIP\nadb push ${m.name.toLowerCase().replace(/\s+/g,'-')}.zip /sdcard/Download/\nsu -c magisk --install-module /sdcard/Download/${m.name.toLowerCase().replace(/\s+/g,'-')}.zip`;
   $('#dc').innerHTML=`<div class="dh">${avatar(m)}<div><h2 style="margin:0">${esc(m.name)}</h2><span class="ver">Mới nhất ${esc(m.ver)}</span> <span class="tag">${esc(m.cat)}</span></div></div>
-  <div class="info"><div><small>Tác giả</small>${esc(m.author)}</div><div><small>Cập nhật</small>${esc(m.date)}</div><div><small>Thiết bị</small>${esc(m.devices)}</div><div><small>Phiên bản Android</small>${m.android}+</div><div><small>Yêu cầu root</small>${m.root[0]=='none'?'No':'Yes'}</div><div><small>Tương thích</small>${m.root.map(r=>rn[r]||r).join(' / ')}</div><div><small>Lượt tải</small>${m.dl.toLocaleString()}</div></div>
-  <h4>Giới thiệu</h4><p style="color:var(--mut)">${esc(m.desc)} Được xây dựng dành cho những người muốn đạt hiệu quả rõ rệt mà không làm hệ thống cồng kềnh.</p>
+  <div class="info"><div><small>Tác giả</small>${esc(m.author)}</div><div><small>Cập nhật</small>${esc(m.date)}</div><div><small>Thiết bị</small>${esc(m.devices)}</div><div><small>Phiên bản Android</small>${m.android}+</div><div><small>Yêu cầu root</small>${m.root[0]=='none'?'Không':'Có'}</div><div><small>Tương thích</small>${m.root.map(r=>rn[r]||r).join(' / ')}</div><div><small>Lượt tải</small>${m.dl.toLocaleString()}</div></div>
+  <h4>Giới thiệu</h4><p style="color:var(--mut)">${esc(m.desc)}</p>
   <h4>Tính năng</h4><ul><li>Cài đặt không can thiệp phân vùng hệ thống và có thể gỡ cài đặt sạch</li><li>Tệp cấu hình có thể chỉnh sửa tại /data/adb</li><li>Thiết lập mặc định an toàn, tự động hoàn tác khi xảy ra lỗi</li><li>Tập lệnh mã nguồn mở để bạn có thể kiểm tra</li></ul>
   <h4>Hướng dẫn cài đặt</h4><ol><li>Tải tệp ZIP.</li><li>Mở ứng dụng quản lý root và truy cập mục Module.</li><li>Chọn Cài đặt từ bộ nhớ và chọn tệp ZIP.</li><li>Khởi động lại thiết bị.</li></ol>
-  <h4>Nhật ký thay đổi</h4><ul><li>${esc(m.ver)}: cải thiện độ ổn định và cập nhật cấu hình mặc định.</li><li>Sửa tập lệnh cài đặt trên Android ${m.android}+.</li><li>Giảm mức sử dụng bộ nhớ khi nhàn rỗi.</li></ul>
-  <h4>Ảnh chụp màn hình</h4><div class="shots">${[0,1,2].map(i=>`<i style="background:linear-gradient(160deg,${col[(m.id+i)%4].split(',')[0]},#000)">${['Bảng điều khiển','Cấu hình','Trạng thái'][i]}</i>`).join('')}</div>
+  <h4>Nhật ký thay đổi</h4><ul><li>${esc(m.ver)}: cải thiện độ ổn định và cập nhật cấu hình mặc định.</li><li>Tối ưu tương thích trên Android ${m.android}+.</li></ul>
+  <h4>Ảnh chụp màn hình</h4><div class="shots">${[0,1,2].map(i=>`<i style="background:linear-gradient(160deg,${col[(hashIdx(m.id)+i)%4].split(',')[0]},#000)">${['Bảng điều khiển','Cấu hình','Trạng thái'][i]}</i>`).join('')}</div>
   <h4>Lệnh cài đặt</h4><code id="cmd">${esc(cmd)}</code>
-  <div class="acts" style="margin-top:16px;flex-wrap:wrap"><button class="btn p" data-dl="${m.id}">Tải tệp ZIP</button><button class="btn" id="cc">Sao chép lệnh cài đặt</button><button class="btn" id="cl" data-id="${m.id}">Sao chép liên kết</button><a class="btn" href="${esc(m.github)}" target="_blank" rel="noopener">GitHub</a></div>`;
+  <div class="acts" style="margin-top:16px;flex-wrap:wrap"><button class="btn p" data-dl="${esc(m.id)}">Tải tệp ZIP</button><button class="btn" id="cc">Sao chép lệnh cài đặt</button><button class="btn" id="cl" data-id="${esc(m.id)}">Sao chép liên kết</button><a class="btn" href="${esc(m.github)}" target="_blank" rel="noopener">GitHub</a></div>`;
   $('#dm').classList.add('on');history.replaceState(null,'','#module-'+m.id);
   $('#cc').onclick=()=>copy(cmd,'Đã sao chép lệnh');
   $('#cl').onclick=()=>copy(location.href.split('#')[0]+'#module-'+m.id,'Đã sao chép liên kết');
 }
-function copy(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Sao chép thất bại')}a.remove()})}
-function download(id){
-  const m=mods.find(x=>x.id==id);if(!m)return;m.dl++;save();
-  if(m.zip&&m.zip!='#'){window.open(m.zip,'_blank','noopener')}
-  else{const b=new Blob([`${m.name} ${m.ver}\nTệp minh họa. Hãy thay liên kết ZIP trong bảng quản trị bằng tệp thực tế.\n`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=m.name.toLowerCase().replace(/\s+/g,'-')+'-demo.txt';a.click()}
-  toast('Bắt đầu tải xuống: '+m.name);stats();
-}
-function closeAll(){$$('.modal,#so').forEach(x=>x.classList.remove('on'));if(location.hash.startsWith('#module-'))history.replaceState(null,'','#latest')}
-function adminList(){
-  $('#al').innerHTML=mods.map(m=>`<div><span>${esc(m.name)} <small style="color:var(--mut)">${esc(m.ver)}</small></span><span><button class="btn sm" data-edit="${m.id}">Sửa</button> <button class="btn sm" data-del="${m.id}">Xóa</button></span></div>`).join('')||'<div>No modules yet.</div>';
-}
-function openAdmin(){adminList();$('#am').classList.add('on')}
-function clearForm(){editId=null;['n','v','a','i','z','d'].forEach(k=>$('#f_'+k).value='');$('#at').textContent='Gửi module'}
-function refresh(){save();fillCats();groups();render();stats();adminList()}
 
-document.addEventListener('click',e=>{
+function copy(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Sao chép thất bại')}a.remove()})}
+
+async function download(id){
+  const m=mods.find(x=>String(x.id)===String(id));if(!m)return;
+  m.dl++;
+  stats();
+  // Gọi RPC tăng lượt tải nếu đã tạo hàm increment_downloads trên Supabase
+  sb.rpc('increment_downloads', { row_id: m.id }).then(()=>{});
+  if(m.zip && m.zip!=='#'){
+    window.open(m.zip,'_blank','noopener');
+  } else {
+    const b=new Blob([`${m.name} ${m.ver}\nChưa gắn link tải ZIP thực tế cho module này.\n`],{type:'text/plain'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(b);
+    a.download=m.name.toLowerCase().replace(/\s+/g,'-')+'-info.txt';
+    a.click();
+  }
+  toast('Bắt đầu tải xuống: '+m.name);
+}
+
+function closeAll(){$$('.modal,#so').forEach(x=>x.classList.remove('on'));if(location.hash.startsWith('#module-'))history.replaceState(null,'','#latest')}
+
+function adminList(){
+  $('#al').innerHTML=mods.map(m=>`<div><span>${esc(m.name)} <small style="color:var(--mut)">${esc(m.ver)}</small></span><span><button class="btn sm" data-edit="${esc(m.id)}">Sửa</button> <button class="btn sm danger" data-del="${esc(m.id)}">Xóa</button></span></div>`).join('')||'<div>Chưa có module nào trên database.</div>';
+}
+
+function openAdmin(){
+  updateAdminUI();
+  $('#am').classList.add('on');
+}
+
+function clearForm(){
+  editId=null;
+  ['n','v','a','i','z','d','author','dev'].forEach(k=>{if($('#f_'+k))$('#f_'+k).value=''});
+  $('#at').textContent='Bảng quản trị Module';
+  $('#f_s').textContent='Lưu module lên Database';
+}
+
+// Xử lý đăng nhập / đăng xuất Admin
+$('#adm_login_btn').onclick = async () => {
+  const email = $('#adm_email').value.trim();
+  const password = $('#adm_pass').value;
+  if(!email || !password){ toast('Nhập đầy đủ email và mật khẩu'); return; }
+  $('#adm_login_btn').disabled = true;
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  $('#adm_login_btn').disabled = false;
+  if(error){
+    toast('Đăng nhập thất bại: ' + error.message);
+    return;
+  }
+  if(data.user.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()){
+    await sb.auth.signOut();
+    toast('Tài khoản này không có quyền quản trị!');
+    return;
+  }
+  currentSession = data.session;
+  $('#adm_pass').value = '';
+  updateAdminUI();
+  toast('Đăng nhập Admin thành công!');
+};
+
+$('#adm_logout_btn').onclick = async () => {
+  await sb.auth.signOut();
+  currentSession = null;
+  updateAdminUI();
+  toast('Đã đăng xuất Admin');
+};
+
+document.addEventListener('click', async e=>{
   const t=e.target.closest('[data-view],[data-dl],[data-g],[data-cat],[data-edit],[data-del],[data-close],[data-leg]');
   if(!t){if(e.target.classList.contains('modal')||e.target.id=='so')closeAll();return}
   const D=t.dataset;
@@ -296,20 +458,95 @@ document.addEventListener('click',e=>{
   else if(D.dl)download(D.dl);
   else if(D.cat){$('#fg').value='';go('',D.cat)}
   else if(D.g!==undefined){e.preventDefault();const g=D.g;$('#nav').classList.remove('open');if(g=='kernelsu'){go('magisk','');$('#fr').value='kernelsu';render()}else{$('#fr').value='';go(g,'')}}
-  else if(D.edit){const m=mods.find(x=>x.id==D.edit);editId=m.id;$('#f_n').value=m.name;$('#f_v').value=m.ver;$('#f_c').value=m.cat;$('#f_r').value=m.root[0];$('#f_a').value=m.android;$('#f_i').value=m.img;$('#f_z').value=m.zip=='#'?'':m.zip;$('#f_d').value=m.desc;$('#at').textContent='Chỉnh sửa module'}
-  else if(D.del){if(confirm('Bạn có chắc muốn xóa module này không?')){mods=mods.filter(x=>x.id!=D.del);refresh();toast('Đã xóa module')}}
+  else if(D.edit){
+    const m=mods.find(x=>String(x.id)===String(D.edit));if(!m)return;
+    editId=m.id;
+    $('#f_n').value=m.name;
+    $('#f_v').value=m.ver;
+    $('#f_c').value=m.cat;
+    $('#f_r').value=m.root[0]||'kernelsu';
+    $('#f_a').value=m.android;
+    $('#f_i').value=m.img;
+    $('#f_author').value=m.author;
+    $('#f_dev').value=m.devices;
+    $('#f_z').value=m.zip=='#'?'':m.zip;
+    $('#f_d').value=m.desc;
+    $('#at').textContent='Chỉnh sửa module';
+    $('#f_s').textContent='Cập nhật lên Database';
+  }
+  else if(D.del){
+    if(!isAdmin()){toast('Bạn cần đăng nhập Admin');return;}
+    if(confirm('Bạn có chắc muốn xóa module này khỏi database dùng chung?')){
+      const { error } = await sb.from('modules').delete().eq('id', D.del);
+      if(error){ toast('Lỗi xóa: ' + error.message); return; }
+      toast('Đã xóa module khỏi Database');
+      await fetchModules();
+    }
+  }
   else if(D.close!==undefined)closeAll();
   else if(D.leg){e.preventDefault();toast(D.leg+' – trang này sẽ sớm ra mắt')}
 });
-$('#f_s').onclick=()=>{
-  const n=$('#f_n').value.trim();if(!n){toast('Vui lòng nhập tên module');return}
-  const r=$('#f_r').value,o={name:n,ver:$('#f_v').value.trim()||'v1.0',cat:$('#f_c').value,root:r=='none'?['none']:[r],android:+$('#f_a').value||10,img:$('#f_i').value.trim(),zip:$('#f_z').value.trim()||'#',desc:$('#f_d').value.trim()||'No description yet.'};
-  if(editId){Object.assign(mods.find(x=>x.id==editId),o,{date:d(0)});toast('Đã cập nhật module')}
-  else{mods.unshift({id:Math.max(0,...mods.map(x=>x.id))+1,date:d(0),dl:0,author:'You',devices:'Most ARM64 devices',github:'https://github.com',...o});toast('Đã thêm module')}
-  clearForm();refresh();
+
+// Thêm / Cập nhật module lên Supabase
+$('#f_s').onclick = async () => {
+  if(!isAdmin()){ toast('Vui lòng đăng nhập tài khoản admin trước'); return; }
+  const n=$('#f_n').value.trim();
+  if(!n){ toast('Vui lòng nhập tên module'); return; }
+
+  const payload = {
+    name: n,
+    version: $('#f_v').value.trim() || 'v1.0',
+    category: $('#f_c').value || cats[0][0],
+    root_solution: $('#f_r').value,
+    android_version: String(+$('#f_a').value || 11),
+    image_url: $('#f_i').value.trim(),
+    author: $('#f_author').value.trim() || 'GamingFixLag',
+    devices: $('#f_dev').value.trim() || 'Most ARM64 devices',
+    download_url: $('#f_z').value.trim() || '#',
+    description: $('#f_d').value.trim() || 'Chưa có mô tả.'
+  };
+
+  $('#f_s').disabled = true;
+  let error = null;
+  if(editId){
+    const res = await sb.from('modules').update(payload).eq('id', editId);
+    error = res.error;
+  } else {
+    const res = await sb.from('modules').insert([payload]);
+    error = res.error;
+  }
+  $('#f_s').disabled = false;
+
+  if(error){
+    toast('Lỗi lưu database: ' + error.message);
+    return;
+  }
+
+  toast(editId ? 'Đã cập nhật module lên Database!' : 'Đã đăng module mới lên Database!');
+  clearForm();
+  await fetchModules();
 };
+
 $('#f_x').onclick=clearForm;
-$('#ncb').onclick=()=>{const n=$('#nc').value.trim();if(!n||cats.some(c=>c[0].toLowerCase()==n.toLowerCase())){toast('Vui lòng nhập tên danh mục mới');return}cats.push([n,$('#ng').value]);$('#nc').value='';refresh();toast('Đã thêm danh mục')};
+
+// Thêm danh mục lên Supabase
+$('#ncb').onclick = async () => {
+  if(!isAdmin()){ toast('Vui lòng đăng nhập tài khoản admin trước'); return; }
+  const n=$('#nc').value.trim();
+  if(!n || cats.some(c=>c[0].toLowerCase()==n.toLowerCase())){
+    toast('Vui lòng nhập tên danh mục mới hợp lệ');
+    return;
+  }
+  const { error } = await sb.from('categories').insert([{ name: n, platform_group: $('#ng').value }]);
+  if(error){
+    toast('Lỗi thêm danh mục: ' + error.message);
+    return;
+  }
+  $('#nc').value='';
+  toast('Đã thêm danh mục mới!');
+  await fetchCategories();
+};
+
 ['#sub1','#sub2','#sub3'].forEach(s=>$(s).onclick=()=>{clearForm();openAdmin()});
 $('#q').oninput=()=>{shown=6;render()};
 ['#fg','#fc','#fa','#fr','#fs'].forEach(s=>$(s).onchange=()=>{shown=6;render()});
@@ -319,16 +556,31 @@ $('#hform').onsubmit=e=>{e.preventDefault();$('#q').value=$('#hq').value;go('','
 $('#burger').onclick=()=>$('#nav').classList.toggle('open');
 $('#theme').onclick=()=>{const t=document.documentElement.dataset.theme=='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('am_theme',t)}catch(e){}};
 $('#sbtn').onclick=()=>{$('#so').classList.add('on');$('#si').value='';sr();$('#si').focus()};
-function sr(){const q=$('#si').value.toLowerCase();$('#sr').innerHTML=mods.filter(m=>!q||(m.name+m.desc+m.cat).toLowerCase().includes(q)).slice(0,6).map(m=>`<a data-id="${m.id}"><span>${esc(m.name)}</span><span class="ver">${esc(m.ver)}</span></a>`).join('')||'<a>Không tìm thấy module nào. Try another keyword.</a>'}
+function sr(){const q=$('#si').value.toLowerCase();$('#sr').innerHTML=mods.filter(m=>!q||(m.name+m.desc+m.cat).toLowerCase().includes(q)).slice(0,6).map(m=>`<a data-id="${esc(m.id)}"><span>${esc(m.name)}</span><span class="ver">${esc(m.ver)}</span></a>`).join('')||'<a>Không tìm thấy module nào. Thử từ khóa khác.</a>'}
 $('#si').oninput=sr;
 $('#sr').onclick=e=>{const a=e.target.closest('a[data-id]');if(a){$('#so').classList.remove('on');detail(a.dataset.id)}};
 document.addEventListener('keydown',e=>{if(e.key=='Escape')closeAll()});
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>500),{passive:true});
 $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 try{const t=localStorage.getItem('am_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
-fillCats();groups();render();stats();
-if(location.hash.startsWith('#module-'))detail(location.hash.slice(8));
-addEventListener('load',()=>{const l=$('#loader');l.style.opacity=0;setTimeout(()=>l.remove(),400)});
+
+// Khởi chạy đồng bộ dữ liệu từ Supabase
+(async function initApp(){
+  const { data: { session } } = await sb.auth.getSession();
+  currentSession = session;
+  updateAdminUI();
+
+  sb.auth.onAuthStateChange((_event, session) => {
+    currentSession = session;
+    updateAdminUI();
+  });
+
+  await fetchCategories();
+  await fetchModules();
+
+  const l=$('#loader');
+  if(l){l.style.opacity=0;setTimeout(()=>l.remove(),400);}
+})();
 </script>
 </body>
 </html>
