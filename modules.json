@@ -1,0 +1,220 @@
+{
+  "mods": [
+    {
+      "id": 1,
+      "name": "MARBLE TURBO BOOST V2",
+      "ver": "v2.4",
+      "cat": "Performance Modules",
+      "root": [
+        "magisk",
+        "kernelsu"
+      ],
+      "android": 11,
+      "date": "2026-11-28",
+      "dl": 48200,
+      "desc": "Tweaks scheduler and I/O parameters for smoother day-to-day performance.",
+      "author": "PulseDev",
+      "devices": "Snapdragon 7/8 series",
+      "github": "https://github.com",
+      "img": "",
+      "zips": []
+    },
+    {
+      "id": 2,
+      "name": "MLBB OPTIMIZER",
+      "ver": "v1.9",
+      "cat": "Gaming Modules",
+      "root": [
+        "magisk",
+        "kernelsu",
+        "apatch"
+      ],
+      "android": 10,
+      "date": "2026-11-26",
+      "dl": 91500,
+      "desc": "Stabilizes frame pacing and cuts background load while gaming.",
+      "author": "NovaLabs",
+      "devices": "MediaTek Dimensity",
+      "github": "https://github.com",
+      "img": "",
+      "zips": []
+    },
+    {
+      "id": 3,
+      "name": "ATOMIC BOOSTER",
+      "ver": "v3.1",
+      "cat": "Performance Modules",
+      "root": [
+        "magisk",
+        "apatch"
+      ],
+      "android": 12,
+      "date": "2026-11-24",
+      "dl": 37800,
+      "desc": "Lightweight boot-time tuning for RAM management and app launch speed.",
+      "author": "AtomTeam",
+      "devices": "Most ARM64 devices",
+      "github": "https://github.com",
+      "img": "",
+      "zips": []
+    },
+    {
+      "id": 4,
+      "name": "HYPERION CPU BOOST",
+      "ver": "v1.3",
+      "cat": "CPU & GPU Tweaks",
+      "root": [
+        "apatch",
+        "kernelsu"
+      ],
+      "android": 12,
+      "date": "2026-11-21",
+      "dl": 22400,
+      "desc": "Adaptive CPU governor profiles with a simple config file.",
+      "author": "Hyperion",
+      "devices": "Snapdragon 8 series",
+      "github": "https://github.com",
+      "img": "",
+      "zips": [
+        {
+          "n": "ZIP file",
+          "u": "https://link4sub.com/xatg8jpe"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "BATTERY SAVER PRO",
+      "ver": "v4.0",
+      "cat": "Battery Optimization",
+      "root": [
+        "magisk",
+        "kernelsu",
+        "apatch"
+      ],
+      "android": 10,
+      "date": "2026-11-17",
+      "dl": 76300,
+      "desc": "Deep idle tuning and wakelock control to extend battery life.",
+      "author": "VoltCraft",
+      "devices": "Snapdragon 7/8 series",
+      "github": "https://github.com",
+      "img": "",
+      "zips": []
+    },
+    {
+      "id": 6,
+      "name": "FPS UNLOCKER",
+      "ver": "v2.0",
+      "cat": "Gaming Modules",
+      "root": [
+        "magisk",
+        "kernelsu"
+      ],
+      "android": 13,
+      "date": "2026-11-14",
+      "dl": 64100,
+      "desc": "Removes frame-rate caps on supported games and display panels.",
+      "author": "FrameLab",
+      "devices": "MediaTek Dimensity",
+      "github": "https://github.com",
+      "img": "",
+      "zips": []
+    },
+    {
+      "id": 7,
+      "name": "GAME TURBO ENGINE",
+      "ver": "v1.6",
+      "cat": "GPU Engine",
+      "root": [
+        "ax"
+      ],
+      "android": 11,
+      "date": "2026-11-09",
+      "dl": 18900,
+      "desc": "GPU governor engine with per-game profiles for AxManager.",
+      "author": "AxForge",
+      "devices": "Most ARM64 devices",
+      "github": "https://github.com",
+      "img": "",
+      "zips": []
+    },
+    {
+      "id": 8,
+      "name": "KERNEL PERFORMANCE",
+      "ver": "v5.2",
+      "cat": "System Optimization",
+      "root": [
+        "apatch",
+        "kernelsu"
+      ],
+      "android": 12,
+      "date": "2026-11-03",
+      "dl": 53000,
+      "desc": "Kernel parameter presets for latency, throughput and thermals.",
+      "author": "KernelWorks",
+      "devices": "Snapdragon 8 series",
+      "github": "https://github.com",
+      "img": "",
+      "zips": []
+    }
+  ],
+  "cats": [
+    [
+      "Performance Modules",
+      "magisk"
+    ],
+    [
+      "Battery Optimization",
+      "magisk"
+    ],
+    [
+      "Gaming Modules",
+      "magisk"
+    ],
+    [
+      "Audio Enhancement",
+      "magisk"
+    ],
+    [
+      "Network Optimization",
+      "magisk"
+    ],
+    [
+      "System Optimization",
+      "apatch"
+    ],
+    [
+      "CPU & GPU Tweaks",
+      "apatch"
+    ],
+    [
+      "Custom Scripts",
+      "apatch"
+    ],
+    [
+      "GPU Engine",
+      "ax"
+    ],
+    [
+      "Battery Tools",
+      "ax"
+    ],
+    [
+      "Performance Engine",
+      "ax"
+    ],
+    [
+      "Shizuku Apps",
+      "nonroot"
+    ],
+    [
+      "Android Utilities",
+      "nonroot"
+    ],
+    [
+      "System Management",
+      "nonroot"
+    ]
+  ]
+}
