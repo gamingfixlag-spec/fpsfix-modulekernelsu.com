@@ -336,7 +336,7 @@ function filtered(){
 
 function render(){
   const l=filtered();
-  $('#grid').innerHTML=l.slice(0,shown).map(m=>`<article class="card"><div class="top">${avatar(m)}<div><h3>${esc(m.name)}</h3><span class="ver">${esc(m.ver)}</span></div></div><p>${esc(m.desc)}</p><div class="meta"><span class="tag">${esc(m.cat)}</span><span>${esc(m.date)}</span></div><div class="acts"><button class="btn sm" data-view="${esc(m.id)}">Xem chi tiết</button><button class="btn p sm" data-dl="${esc(m.id)}">Tải xuống</button></div></article>`).join('');
+  $('#grid').innerHTML=l.slice(0,shown).map(m=>`<article class="card"><div class="top">${avatar(m)}<div><h3>${esc(m.name)}</h3><span class="ver">${esc(m.ver)}</span></div></div><p>${esc(m.desc)}</p><div class="meta"><span class="tag">${esc(m.cat)}</span><span>${esc(m.date)}</span></div><div class="acts"><button class="btn sm" data-view="${esc(m.id)}">Xem chi tiết</button><button class="btn p sm" data-dl="${esc(m.id)}" title="${esc(m.zip && m.zip!=='#' ? m.zip : 'Chưa gắn link ZIP')}">${m.zip && m.zip!=='#' ? 'Tải xuống' : 'Chưa có link'}</button></div></article>`).join('');
   $('#empty').style.display=l.length?'none':'block';
   $('#more').parentElement.style.display=l.length>shown?'block':'none';
 }
@@ -376,7 +376,14 @@ function detail(id){
   <h4>Nhật ký thay đổi</h4><ul><li>${esc(m.ver)}: cải thiện độ ổn định và cập nhật cấu hình mặc định.</li><li>Tối ưu tương thích trên Android ${m.android}+.</li></ul>
   <h4>Ảnh chụp màn hình</h4><div class="shots">${[0,1,2].map(i=>`<i style="background:linear-gradient(160deg,${col[(hashIdx(m.id)+i)%4].split(',')[0]},#000)">${['Bảng điều khiển','Cấu hình','Trạng thái'][i]}</i>`).join('')}</div>
   <h4>Lệnh cài đặt</h4><code id="cmd">${esc(cmd)}</code>
-  <div class="acts" style="margin-top:16px;flex-wrap:wrap"><button class="btn p" data-dl="${esc(m.id)}">Tải tệp ZIP</button><button class="btn" id="cc">Sao chép lệnh cài đặt</button><button class="btn" id="cl" data-id="${esc(m.id)}">Sao chép liên kết</button><a class="btn" href="${esc(m.github)}" target="_blank" rel="noopener">GitHub</a></div>`;
+  <div style="margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+    <div style="min-width:0;flex:1;font-size:.84rem">
+      <small style="color:var(--mut);display:block">Liên kết tải xuống (ZIP / Drive / GitHub Release)</small>
+      <span style="color:var(--surf);word-break:break-all">${esc(m.zip && m.zip!=='#' ? m.zip : 'Chưa cập nhật liên kết tải')}</span>
+    </div>
+    ${isAdmin() ? `<button class="btn sm" data-zipedit="${esc(m.id)}">Thay link tải ZIP</button>` : ''}
+  </div>
+  <div class="acts" style="margin-top:12px;flex-wrap:wrap"><button class="btn p" data-dl="${esc(m.id)}">Tải tệp ZIP</button><button class="btn" id="cc">Sao chép lệnh cài đặt</button><button class="btn" id="cl" data-id="${esc(m.id)}">Sao chép liên kết</button><a class="btn" href="${esc(m.github)}" target="_blank" rel="noopener">GitHub</a></div>`;
   $('#dm').classList.add('on');history.replaceState(null,'','#module-'+m.id);
   $('#cc').onclick=()=>copy(cmd,'Đã sao chép lệnh');
   $('#cl').onclick=()=>copy(location.href.split('#')[0]+'#module-'+m.id,'Đã sao chép liên kết');
@@ -405,7 +412,23 @@ async function download(id){
 function closeAll(){$$('.modal,#so').forEach(x=>x.classList.remove('on'));if(location.hash.startsWith('#module-'))history.replaceState(null,'','#latest')}
 
 function adminList(){
-  $('#al').innerHTML=mods.map(m=>`<div><span>${esc(m.name)} <small style="color:var(--mut)">${esc(m.ver)}</small></span><span><button class="btn sm" data-edit="${esc(m.id)}">Sửa</button> <button class="btn sm danger" data-del="${esc(m.id)}">Xóa</button></span></div>`).join('')||'<div>Chưa có module nào trên database.</div>';
+  $('#al').innerHTML=mods.map(m=>{
+    const hasLink = m.zip && m.zip !== '#';
+    const linkBadge = hasLink
+      ? `<a href="${esc(m.zip)}" target="_blank" rel="noopener" style="color:var(--surf);font-size:.78rem;display:block;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.zip)}</a>`
+      : `<span style="color:#f87171;font-size:.78rem;display:block">Chưa gắn link tải ZIP</span>`;
+    return `<div>
+      <div style="min-width:0;flex:1">
+        <strong>${esc(m.name)}</strong> <small style="color:var(--mut)">${esc(m.ver)}</small>
+        ${linkBadge}
+      </div>
+      <span style="display:flex;gap:6px;flex-shrink:0">
+        <button class="btn sm" data-zipedit="${esc(m.id)}">Đổi link ZIP</button>
+        <button class="btn sm" data-edit="${esc(m.id)}">Sửa</button>
+        <button class="btn sm danger" data-del="${esc(m.id)}">Xóa</button>
+      </span>
+    </div>`;
+  }).join('')||'<div>Chưa có module nào trên database.</div>';
 }
 
 function openAdmin(){
@@ -451,13 +474,26 @@ $('#adm_logout_btn').onclick = async () => {
 };
 
 document.addEventListener('click', async e=>{
-  const t=e.target.closest('[data-view],[data-dl],[data-g],[data-cat],[data-edit],[data-del],[data-close],[data-leg]');
+  const t=e.target.closest('[data-view],[data-dl],[data-g],[data-cat],[data-zipedit],[data-edit],[data-del],[data-close],[data-leg]');
   if(!t){if(e.target.classList.contains('modal')||e.target.id=='so')closeAll();return}
   const D=t.dataset;
   if(D.view)detail(D.view);
   else if(D.dl)download(D.dl);
   else if(D.cat){$('#fg').value='';go('',D.cat)}
   else if(D.g!==undefined){e.preventDefault();const g=D.g;$('#nav').classList.remove('open');if(g=='kernelsu'){go('magisk','');$('#fr').value='kernelsu';render()}else{$('#fr').value='';go(g,'')}}
+  else if(D.zipedit){
+    if(!isAdmin()){toast('Vui lòng đăng nhập Admin để đổi link tải');openAdmin();return;}
+    const m=mods.find(x=>String(x.id)===String(D.zipedit));if(!m)return;
+    const currentUrl = m.zip && m.zip !== '#' ? m.zip : '';
+    const newUrl = prompt('Nhập liên kết tải tệp ZIP mới cho "' + m.name + '":', currentUrl);
+    if(newUrl === null) return;
+    const cleanUrl = newUrl.trim() || '#';
+    const { error } = await sb.from('modules').update({ download_url: cleanUrl }).eq('id', m.id);
+    if(error){ toast('Lỗi cập nhật link ZIP: ' + error.message); return; }
+    toast('Đã cập nhật link tải ZIP lên Database!');
+    await fetchModules();
+    if($('#dm').classList.contains('on')) detail(m.id);
+  }
   else if(D.edit){
     const m=mods.find(x=>String(x.id)===String(D.edit));if(!m)return;
     editId=m.id;
