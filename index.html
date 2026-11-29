@@ -62,7 +62,9 @@ select,.fb input{background:var(--card);border:1px solid var(--line);border-radi
 .card p{color:var(--mut);font-size:.88rem;flex:1}
 .meta{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--mut)}
 .tag{background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--surf);font-weight:600}
-.acts{display:flex;gap:8px}.acts .btn{flex:1;justify-content:center}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts .btn{flex:1;justify-content:center}
+.dl-group{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.dl-group .btn{width:100%;justify-content:center}
 .empty{text-align:center;padding:48px 16px;color:var(--mut);border:1px dashed var(--line);border-radius:16px;display:none}
 .more{text-align:center;margin-top:26px}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
@@ -100,7 +102,7 @@ code{display:block;background:#000;color:#38bdf8;padding:12px;border-radius:10px
 .fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.fr>*{min-width:0}
 @media(max-width:560px){.fr{grid-template-columns:1fr}}
 textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;min-height:70px}
-.al{display:grid;gap:6px;margin-top:14px;max-height:220px;overflow:auto}.dll{display:grid;gap:8px;margin-top:8px;max-height:280px;overflow:auto}.dlr,.dlh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:8px;align-items:center}.dlr{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.dlr b{font-size:.85rem;border-left:3px solid var(--surf);padding-left:8px;overflow-wrap:anywhere}.dlr input{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0;font-size:.82rem}.dlh{color:var(--mut);font-size:.78rem;padding:0 10px}@media(max-width:560px){.dlr{grid-template-columns:1fr}.dlh{display:none}}.al div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:.88rem}
+.al{display:grid;gap:6px;margin-top:14px;max-height:220px;overflow:auto}.dll{display:grid;gap:8px;margin-top:8px;max-height:280px;overflow:auto}.dlr,.dlh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:8px;align-items:center}.dlr{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.dlr b{font-size:.85rem;border-left:3px solid var(--surf);padding-left:8px;overflow-wrap:anywhere}.dlr textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0;font-size:.82rem;min-height:54px;margin:0}.dlh{color:var(--mut);font-size:.78rem;padding:0 10px}@media(max-width:560px){.dlr{grid-template-columns:1fr}.dlh{display:none}}.al div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:.88rem}
 #so{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:70;display:none;padding:12vh 16px}#so.on{display:block}
 #so .in{max-width:640px;margin:auto}#so input{width:100%;font-size:1.2rem;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--surf);outline:0}
 #sr{margin-top:12px;display:grid;gap:8px}#sr a{background:var(--card);border:1px solid var(--line);padding:12px 14px;border-radius:12px;cursor:pointer;display:flex;justify-content:space-between}
@@ -127,7 +129,7 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
 <div class="hero"><div class="wrap">
   <h1>DANH MỤC MODULE ANDROID TOÀN DIỆN</h1>
   <p>Khám phá các module Android mạnh mẽ, công cụ tối ưu hóa hệ thống và tiện ích mã nguồn mở cho thiết bị của bạn.</p>
-  <form class="hs" id="hform"><input id="hq" placeholder="Tìm module, ví dụ: FPS, pin, kernel" aria-label="Tìm kiếm module"><button class="btn p">Tìm kiếm</button></form>
+  <form class="hs" id="hform"><input id="hq" placeholder="Tìm module, e.g. FPS, pin, kernel" aria-label="Tìm kiếm module"><button class="btn p">Search</button></form>
   <div class="row"><a class="btn p" href="#latest">Khám phá Module</a><button class="btn" id="sub2">Gửi Module Của Bạn</button></div>
 </div>
 <svg class="wave" viewBox="0 0 2400 90" preserveAspectRatio="none"><path d="M0 45C150 90 300 0 450 45S750 90 900 45 1050 0 1200 45s300 45 450 0 300-45 450 0 150 45 300 0V90H0z"/></svg></div>
@@ -156,27 +158,27 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
 
 <section class="comm" id="community"><div class="wrap">
   <h2>CHIA SẺ DỰ ÁN MÃ NGUỒN MỞ CỦA BẠN</h2>
-  <p class="sub">Tham gia cộng đồng nhà phát triển Android và chia sẻ module của bạn với người dùng trên toàn thế giới.</p>
+  <p class="sub">Join the Android developer community and share your modules with users around the world.</p>
   <div class="row"><button class="btn p" id="sub3">Gửi Module</button><a class="btn" href="https://github.com" target="_blank" rel="noopener">GitHub</a><a class="btn" href="mailto:contact@androidmodule.example">Liên hệ chúng tôi</a></div>
 </div></section>
 
 <section id="faq" style="padding-top:0"><div class="wrap faq">
-  <h2>Câu hỏi thường gặp</h2><p class="sub">Mới làm quen với module? Bắt đầu tại đây.</p>
-  <details><summary>Magisk là gì?</summary><p>Magisk là giải pháp root không can thiệp hệ thống (systemless). Nó vá ảnh boot và cho phép module thay đổi hành vi hệ thống mà không sửa đổi phân vùng system.</p></details>
-  <details><summary>KernelSU là gì?</summary><p>KernelSU là giải pháp root dựa trên nhân (kernel) cho Android. Nó cấp quyền root trực tiếp từ bên trong nhân và hỗ trợ hệ thống module riêng.</p></details>
-  <details><summary>APatch là gì?</summary><p>APatch vá nhân (kernel) để cung cấp quyền root và hỗ trợ cả module KernelPatch lẫn các script theo chuẩn Magisk.</p></details>
-  <details><summary>Cách cài đặt module Android?</summary><p>Tải file ZIP, mở trình quản lý root của bạn (Magisk, KernelSU hoặc APatch), vào mục Module, chọn Cài đặt từ bộ nhớ, chọn file ZIP và khởi động lại thiết bị.</p></details>
-  <details><summary>Module có an toàn không?</summary><p>Chỉ cài đặt các module có mã nguồn bạn có thể kiểm tra. Hãy xem liên kết GitHub, đọc nhật ký thay đổi và luôn sao lưu dữ liệu để có thể khắc phục nếu gặp bootloop.</p></details>
-  <details><summary>Cách gửi một module?</summary><p>Chọn Gửi Module, điền tên, phiên bản, danh mục và liên kết tải xuống, sau đó lưu. Trong bản demo này, mục đã nhập được lưu ngay trên trình duyệt của bạn.</p></details>
+  <h2>Câu hỏi thường gặp</h2><p class="sub">New to modules? Start here.</p>
+  <details><summary>Magisk là gì?</summary><p>Magisk là giải pháp root không can thiệp hệ thống (systemless). Nó vá ảnh boot và lets modules change system behavior without modifying the system partition.</p></details>
+  <details><summary>KernelSU là gì?</summary><p>KernelSU là giải pháp root dựa trên nhân (kernel) cho Android. Nó grants root access from inside the kernel and supports its own module system.</p></details>
+  <details><summary>APatch là gì?</summary><p>APatch vá nhân (kernel) to provide root and supports KernelPatch modules as well as Magisk-style scripts.</p></details>
+  <details><summary>Cách cài đặt module Android?</summary><p>Download the ZIP, open your root manager (Magisk, KernelSU or APatch), go to Modules, choose Install from storage, select the ZIP and reboot.</p></details>
+  <details><summary>Module có an toàn không?</summary><p>Only install modules whose source you can read. Check the GitHub link, read the changelog and keep a backup so you can recover from a bootloop.</p></details>
+  <details><summary>Cách gửi một module?</summary><p>Chọn Gửi Module, điền tên, phiên bản, danh mục và các liên kết tải xuống, sau đó lưu.</p></details>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   <div class="fg">
-    <div><div class="logo" style="color:#e8f4fb"><b>A</b>ANDROID MODULE</div><p style="margin-top:10px;max-width:36ch;font-size:.9rem">Trung tâm dành cho nhà phát triển với các module Magisk, KernelSU, APatch và AxManager, cùng các công cụ không cần root.</p></div>
+    <div><div class="logo" style="color:#e8f4fb"><b>A</b>ANDROID MODULE</div><p style="margin-top:10px;max-width:36ch;font-size:.9rem">A developer hub for Magisk, KernelSU, APatch and AxManager modules, plus non-root tools.</p></div>
     <div><h4>Liên kết nhanh</h4><a href="#home">Trang chủ</a><a href="#latest">Bản phát hành mới nhất</a><a href="#cats">Danh mục</a><a href="#faq">Câu hỏi thường gặp</a></div>
     <div><h4>Danh mục</h4><a href="#cats" data-g="magisk">Magisk &amp; KernelSU</a><a href="#cats" data-g="apatch">APatch</a><a href="#cats" data-g="ax">AxManager</a><a href="#cats" data-g="nonroot">Không root</a></div>
-    <div><h4>Liên hệ</h4><a href="https://github.com" target="_blank" rel="noopener">GitHub</a><a href="gamingfixlag@gmail.com">contact@androidmodule.example</a><a href="#" data-leg="Chính sách quyền riêng tư">Chính sách quyền riêng tư</a><a href="#" data-leg="Tuyên bố miễn trừ trách nhiệm">Tuyên bố miễn trừ trách nhiệm</a><a href="#" data-leg="Điều khoản dịch vụ">Điều khoản dịch vụ</a></div>
+    <div><h4>Liên hệ</h4><a href="https://github.com" target="_blank" rel="noopener">GitHub</a><a href="mailto:contact@androidmodule.example">contact@androidmodule.example</a><a href="#" data-leg="Chính sách quyền riêng tư">Chính sách quyền riêng tư</a><a href="#" data-leg="Tuyên bố miễn trừ trách nhiệm">Tuyên bố miễn trừ trách nhiệm</a><a href="#" data-leg="Điều khoản dịch vụ">Điều khoản dịch vụ</a></div>
   </div>
   <p class="copy">© 2026 Android Module. Bạn tự chịu rủi ro khi can thiệp thiết bị. Mọi module đều thuộc bản quyền của tác giả tương ứng.</p>
 </div></footer>
@@ -193,21 +195,18 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
   <div class="fr"><input id="f_n" placeholder="Tên module"><input id="f_v" placeholder="Phiên bản, ví dụ: v1.0"></div>
   <div class="fr"><select id="f_c"></select><select id="f_r"><option value="magisk">Magisk</option><option value="kernelsu">KernelSU</option><option value="apatch">APatch</option><option value="ax">AxManager</option><option value="none">Không root</option></select></div>
   <div class="fr"><input id="f_a" placeholder="Android tối thiểu, ví dụ: 11" type="number" min="5" max="16"><input id="f_i" placeholder="URL ảnh đại diện (tùy chọn)"></div>
-  <input id="f_z" placeholder="Liên kết tải ZIP" style="width:100%;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px">
+  <textarea id="f_z" placeholder="Danh sách link tải ZIP (mỗi dòng 1 link, định dạng: Tên nút | https://link... hoặc chỉ dán URL)"></textarea>
   <textarea id="f_d" placeholder="Mô tả ngắn"></textarea>
   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="f_s">Lưu module</button><button class="btn" id="f_x">Xóa biểu mẫu</button></div>
   <h4>Danh mục</h4>
   <div class="fr"><input id="nc" placeholder="Tên danh mục mới"><select id="ng"><option value="magisk">Magisk &amp; KernelSU</option><option value="apatch">APatch</option><option value="ax">AxManager</option><option value="nonroot">Không root</option></select></div>
   <button class="btn sm" id="ncb">Thêm danh mục</button>
-  <h4>Liên kết tải xuống (ZIP)</h4><p style="color:var(--mut);font-size:.85rem;margin-bottom:8px">Mỗi module có một hàng riêng: tên ở bên trái, liên kết ZIP ở bên phải. Dán liên kết rồi nhấn Lưu.</p><div class="dlh"><span>Tên module</span><span>Liên kết tải ZIP</span><span></span></div><div class="dll" id="dll"></div><h4>Quản lý module</h4><div class="al" id="al"></div>
+  <h4>Liên kết tải xuống (nhiều link mỗi module)</h4><p style="color:var(--mut);font-size:.85rem;margin-bottom:8px">Mỗi dòng 1 link theo dạng <code>Tên nút | https://...</code> (hoặc chỉ cần dán URL). Nhấn Lưu để áp dụng.</p><div class="dlh"><span>Tên module</span><span>Các link tải xuống</span><span></span></div><div class="dll" id="dll"></div><h4>Quản lý module</h4><div class="al" id="al"></div>
 </div></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const DATA_VER='2026-11-29-v2';
-const DEFAULT_ZIP='';
-const HYPERION_CPU_BOOST='https://link4sub.com/xatg8jpe';
-const LIEN_QUAN_MOBILE_ENABLE_120_FPS='https://link4sub.com/a96neqf4';
+const DATA_VER='2026-11-29-multilink-v1';
 const G={magisk:'Magisk & KernelSU',apatch:'Module APatch',ax:'Plugin AxManager',nonroot:'Công cụ không root'};
 let cats=[['Module Hiệu Năng','magisk'],['Tối Ưu Pin','magisk'],['Module Chơi Game','magisk'],['Tăng Cường Âm Thanh','magisk'],['Tối Ưu Mạng','magisk'],['Tối Ưu Hệ Thống','apatch'],['Tinh Chỉnh CPU & GPU','apatch'],['Script Tùy Chỉnh','apatch'],['GPU Engine','ax'],['Công Cụ Pin','ax'],['Performance Engine','ax'],['Ứng Dụng Shizuku','nonroot'],['Tiện Ích Android','nonroot'],['Quản Lý Hệ Thống','nonroot']];
 const col=['#0a84c6,#05507a','#38bdf8,#0a5a85','#0e6ba8,#021b2b','#1aa3d9,#03304a'];
@@ -218,24 +217,192 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 const save=()=>{try{localStorage.setItem('am_ver',DATA_VER);localStorage.setItem('am_mods',JSON.stringify(mods));localStorage.setItem('am_cats',JSON.stringify(cats))}catch(e){}};
 const avatar=m=>m.img?`<img class="av" src="${esc(m.img)}" alt="" onerror="this.outerHTML='<div class=&quot;av&quot; style=&quot;background:#0a84c6&quot;>${esc(m.name[0])}</div>'">`:`<div class="av" style="background:linear-gradient(135deg,${col[m.id%4].split(',')[0]},${col[m.id%4].split(',')[1]})">${esc(m.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</div>`;
 const d=(n)=>{const t=new Date();t.setDate(t.getDate()-n);return t.toISOString().slice(0,10)};
+
+// =========================================================================
+// CẤU HÌNH DANH SÁCH MODULE & NHIỀU LINK TẢI RIÊNG CHO TỪNG MODULE Ở ĐÂY:
+// Mỗi module có mảng `links: [ { label: 'Tên nút tải', url: 'https://...' }, ... ]`
+// =========================================================================
 const seed=[
-['LIEN QUAN MOBILE ENABLE 120 FPS','v1.0','Kích Hoạt 120 Fps',['magisk','kernelsu'],11,1,22500,'Kích hoạt 120 fps cho liên quân mobile trên các thiết bị.',LIEN_QUAN_MOBILE_ENABLE_120_FPS],
-['MARBLE TURBO BOOST V2','v2.4','Module Hiệu Năng',['magisk','kernelsu'],11,1,48200,'Tinh chỉnh bộ lập lịch (scheduler) và tham số I/O để hiệu năng hằng ngày mượt mà hơn.',DEFAULT_ZIP],
-['MLBB OPTIMIZER','v1.9','Module Chơi Game',['magisk','kernelsu','apatch'],10,3,91500,'Ổn định nhịp khung hình và giảm tải nền khi chơi game.',DEFAULT_ZIP],
-['ATOMIC BOOSTER','v3.1','Module Hiệu Năng',['magisk','apatch'],12,5,37800,'Tinh chỉnh nhẹ lúc khởi động giúp quản lý RAM và mở ứng dụng nhanh hơn.',DEFAULT_ZIP],
-['HYPERION CPU BOOST','v1.3','Tinh Chỉnh CPU & GPU',['apatch','kernelsu'],12,8,22400,'Hồ sơ bộ điều chỉnh CPU thích ứng với tệp cấu hình đơn giản.',HYPERION_CPU_BOOST],
-['BATTERY SAVER PRO','v4.0','Tối Ưu Pin',['magisk','kernelsu','apatch'],10,12,76300,'Tinh chỉnh chế độ nghỉ sâu và kiểm soát wakelock để kéo dài thời lượng pin.',DEFAULT_ZIP],
-['FPS UNLOCKER','v2.0','Module Chơi Game',['magisk','kernelsu'],13,15,64100,'Gỡ giới hạn tốc độ khung hình trên các game và màn hình được hỗ trợ.',DEFAULT_ZIP],
-['GAME TURBO ENGINE','v1.6','GPU Engine',['ax'],11,20,18900,'Bộ điều chỉnh GPU theo từng game dành cho AxManager.',DEFAULT_ZIP],
-['KERNEL PERFORMANCE','v5.2','Tối Ưu Hệ Thống',['apatch','kernelsu'],12,26,53000,'Các cấu hình tham số kernel tối ưu độ trễ, thông lượng và nhiệt độ.',DEFAULT_ZIP]
-].map((a,i)=>({id:i+1,name:a[0],ver:a[1],cat:a[2],root:a[3],android:a[4],date:d(a[5]),dl:a[6],desc:a[7],author:['PulseDev','NovaLabs','AtomTeam','Hyperion','VoltCraft','FrameLab','AxForge','KernelWorks'][i],devices:['Dòng Snapdragon 7/8','MediaTek Dimensity','Hầu hết thiết bị ARM64','Dòng Snapdragon 8'][i%4],github:'https://github.com',zip:a[8]||DEFAULT_ZIP||LIEN_QUAN_MOBILE_ENABLE_120_FPS||HYPERION_CPU_BOOST||GAME_TURBO_ENGINE||KERNEL_PERFORMANCE,img:''}));
+  {
+    id:1,
+    name:'MARBLE TURBO BOOST V2',
+    ver:'v2.4',
+    cat:'Module Hiệu Năng',
+    root:['magisk','kernelsu'],
+    android:11,
+    date:d(1),
+    dl:48200,
+    desc:'Tinh chỉnh bộ lập lịch (scheduler) và tham số I/O để hiệu năng hằng ngày mượt mà hơn.',
+    author:'PulseDev',
+    devices:'Dòng Snapdragon 7/8',
+    github:'https://github.com',
+    img:'',
+    links:[
+      {label:'Link 1 (Link4sub)',url:''},
+      {label:'Link 2 (Dự phòng)',url:''}
+    ]
+  },
+  {
+    id:2,
+    name:'MLBB OPTIMIZER',
+    ver:'v1.9',
+    cat:'Module Chơi Game',
+    root:['magisk','kernelsu','apatch'],
+    android:10,
+    date:d(3),
+    dl:91500,
+    desc:'Ổn định nhịp khung hình và giảm tải nền khi chơi game.',
+    author:'NovaLabs',
+    devices:'MediaTek Dimensity',
+    github:'https://github.com',
+    img:'',
+    links:[
+      {label:'Tải bản 60/120FPS',url:'https://link4sub.com/a96neqf4'},
+      {label:'Tải bản Ultra Lite',url:''}
+    ]
+  },
+  {
+    id:3,
+    name:'ATOMIC BOOSTER',
+    ver:'v3.1',
+    cat:'Module Hiệu Năng',
+    root:['magisk','apatch'],
+    android:12,
+    date:d(5),
+    dl:37800,
+    desc:'Tinh chỉnh nhẹ lúc khởi động giúp quản lý RAM và mở ứng dụng nhanh hơn.',
+    author:'AtomTeam',
+    devices:'Hầu hết thiết bị ARM64',
+    github:'https://github.com',
+    img:'',
+    links:[
+      {label:'Link 1 (Chính)',url:'https://link4sub.com/a96neqf4a96neqf4f4a96neqf4'},
+      {label:'Link 2 (Mirror)',url:'https://link4sub.com/a96neqf4a96neqf4'}
+    ]
+  },
+  {
+    id:4,
+    name:'HYPERION CPU BOOST',
+    ver:'v1.3',
+    cat:'Tinh Chỉnh CPU & GPU',
+    root:['apatch','kernelsu'],
+    android:12,
+    date:d(8),
+    dl:22400,
+    desc:'Hồ sơ bộ điều chỉnh CPU thích ứng với tệp cấu hình đơn giản.',
+    author:'Hyperion',
+    devices:'Dòng Snapdragon 8',
+    github:'https://github.com',
+    img:'',
+    links:[
+      {label:'Tải Snapdragon',url:'https://link4sub.com/a96neqf4a96neqf4f4a96neqf4'},
+      {label:'Tải MediaTek',url:'https://link4sub.com/a96neqf4a96neqf4'}
+    ]
+  },
+  {
+    id:5,
+    name:'BATTERY SAVER PRO',
+    ver:'v4.0',
+    cat:'Tối Ưu Pin',
+    root:['magisk','kernelsu','apatch'],
+    android:10,
+    date:d(12),
+    dl:76300,
+    desc:'Tinh chỉnh chế độ nghỉ sâu và kiểm soát wakelock để kéo dài thời lượng pin.',
+    author:'VoltCraft',
+    devices:'Dòng Snapdragon 7/8',
+    github:'https://github.com',
+    img:'',
+    links:[
+      {label:'Tải ZIP v4.0',url:'https://link4sub.com/a96neqf4a96neqf4f4a96neqf4'}
+    ]
+  },
+  {
+    id:6,
+    name:'FPS UNLOCKER',
+    ver:'v2.0',
+    cat:'Module Chơi Game',
+    root:['magisk','kernelsu'],
+    android:13,
+    date:d(15),
+    dl:64100,
+    desc:'Gỡ giới hạn tốc độ khung hình trên các game và màn hình được hỗ trợ.',
+    author:'FrameLab',
+    devices:'MediaTek Dimensity',
+    github:'https://github.com',
+    img:'',
+    links:[
+      {label:'Tải 90/120/144Hz',url:'https://link4sub.com/a96neqf4a96neqf4f4a96neqf4'},
+      {label:'Link Dự Phòng',url:'https://link4sub.com/a96neqf4a96neqf4'}
+    ]
+  },
+  {
+    id:7,
+    name:'GAME TURBO ENGINE',
+    ver:'v1.6',
+    cat:'GPU Engine',
+    root:['ax'],
+    android:11,
+    date:d(20),
+    dl:18900,
+    desc:'Bộ điều chỉnh GPU theo từng game dành cho AxManager.',
+    author:'AxForge',
+    devices:'Hầu hết thiết bị ARM64',
+    github:'https://github.com',
+    img:'',
+    links:[
+      {label:'Tải AxManager Plugin',url:'https://link4sub.com/a96neqf4a96neqf4f4a96neqf4'}
+    ]
+  },
+  {
+    id:8,
+    name:'KERNEL PERFORMANCE',
+    ver:'v5.2',
+    cat:'Tối Ưu Hệ Thống',
+    root:['apatch','kernelsu'],
+    android:12,
+    date:d(26),
+    dl:53000,
+    desc:'Các cấu hình tham số kernel tối ưu độ trễ, thông lượng và nhiệt độ.',
+    author:'KernelWorks',
+    devices:'Dòng Snapdragon 8',
+    github:'https://github.com',
+    img:'',
+    links:[
+      {label:'Link 1 (KernelSU)',url:'https://link4sub.com/a96neqf4a96neqf4f4a96neqf4'},
+      {label:'Link 2 (APatch)',url:'https://link4sub.com/a96neqf4a96neqf4'}
+    ]
+  }
+];
+
+function normLinks(m){
+  if(Array.isArray(m.links)&&m.links.length)return m.links.filter(x=>x&&x.url&&x.url!='#');
+  if(m.zip&&m.zip!='#')return [{label:'Tải Xuống',url:m.zip}];
+  return [];
+}
+function parseLinksText(txt){
+  return String(txt||'').split('
+').map(r=>r.trim()).filter(Boolean).map((line,idx)=>{
+    const parts=line.split('|');
+    if(parts.length>=2){
+      const label=parts[0].trim()||('Link '+(idx+1));
+      const url=parts.slice(1).join('|').trim();
+      return {label,url};
+    }
+    return {label:'Tải Link '+(idx+1),url:line};
+  }).filter(x=>x.url);
+}
+function linksToText(m){
+  return normLinks(m).map(x=>`${x.label} | ${x.url}`).join('
+');
+}
+
 try{
   const ver=localStorage.getItem('am_ver');
   if(ver!==DATA_VER){
     localStorage.removeItem('am_mods');
     localStorage.removeItem('am_cats');
     localStorage.setItem('am_ver',DATA_VER);
-    location.reload();
     mods=seed;
   }else{
     const m=JSON.parse(localStorage.getItem('am_mods')),c=JSON.parse(localStorage.getItem('am_cats'));
@@ -250,9 +417,21 @@ function filtered(){
   let l=mods.filter(m=>(!q||(m.name+m.desc+m.cat+m.author).toLowerCase().includes(q))&&(!g||gOf(m.cat)==g)&&(!c||m.cat==c)&&(!a||+m.android<=+a)&&(!r||m.root.includes(r)));
   return l.sort((x,y)=>s=='pop'?y.dl-x.dl:y.date.localeCompare(x.date)||y.id-x.id);
 }
+function renderDlButtons(m,limit){
+  const links=normLinks(m);
+  if(!links.length)return `<button class="btn p sm" data-dl="${m.id}" data-li="0">Tải Xuống</button>`;
+  const list=limit?links.slice(0,limit):links;
+  return list.map((lk,i)=>`<button class="btn p sm" data-dl="${m.id}" data-li="${i}">${esc(lk.label)}</button>`).join('');
+}
 function render(){
   const l=filtered();
-  $('#grid').innerHTML=l.slice(0,shown).map(m=>`<article class="card"><div class="top">${avatar(m)}<div><h3>${esc(m.name)}</h3><span class="ver">${esc(m.ver)}</span></div></div><p>${esc(m.desc)}</p><div class="meta"><span class="tag">${esc(m.cat)}</span><span>${esc(m.date)}</span></div><div class="acts"><button class="btn sm" data-view="${m.id}">Xem Chi Tiết</button><button class="btn p sm" data-dl="${m.id}">Tải Xuống</button></div></article>`).join('');
+  $('#grid').innerHTML=l.slice(0,shown).map(m=>{
+    const links=normLinks(m);
+    const dlHtml=links.length>1
+      ? `<div class="dl-group">${renderDlButtons(m)}</div><div class="acts"><button class="btn sm" data-view="${m.id}">Xem Chi Tiết</button></div>`
+      : `<div class="acts"><button class="btn sm" data-view="${m.id}">Xem Chi Tiết</button>${renderDlButtons(m,1)}</div>`;
+    return `<article class="card"><div class="top">${avatar(m)}<div><h3>${esc(m.name)}</h3><span class="ver">${esc(m.ver)}</span></div></div><p>${esc(m.desc)}</p><div class="meta"><span class="tag">${esc(m.cat)}</span><span>${esc(m.date)}</span></div>${dlHtml}</article>`;
+  }).join('');
   $('#empty').style.display=l.length?'none':'block';
   $('#more').parentElement.style.display=l.length>shown?'block':'none';
 }
@@ -276,38 +455,53 @@ function go(g,c){
 }
 function detail(id){
   const m=mods.find(x=>x.id==id);if(!m)return;
+  const links=normLinks(m);
   const rn={magisk:'Magisk',kernelsu:'KernelSU',apatch:'APatch',ax:'AxManager',none:'Không có'};
   const cmd=`# Magisk / KernelSU / APatch
 # Module → Cài đặt từ bộ nhớ → chọn file ZIP
 adb push ${m.name.toLowerCase().replace(/\s+/g,'-')}.zip /sdcard/Download/
 su -c magisk --install-module /sdcard/Download/${m.name.toLowerCase().replace(/\s+/g,'-')}.zip`;
+  const linksInfo=links.length
+    ? links.map(x=>`<div style="margin-top:4px">• <b>${esc(x.label)}:</b> <span style="word-break:break-all;color:var(--surf)">${esc(x.url)}</span></div>`).join('')
+    : 'Chưa thiết lập';
   $('#dc').innerHTML=`<div class="dh">${avatar(m)}<div><h2 style="margin:0">${esc(m.name)}</h2><span class="ver">Mới nhất ${esc(m.ver)}</span> <span class="tag">${esc(m.cat)}</span></div></div>
-  <div class="info"><div><small>Tác giả</small>${esc(m.author)}</div><div><small>Cập nhật</small>${esc(m.date)}</div><div><small>Thiết bị</small>${esc(m.devices)}</div><div><small>Android</small>${m.android}+</div><div><small>Yêu cầu root</small>${m.root[0]=='none'?'Không':'Có'}</div><div><small>Hỗ trợ</small>${m.root.map(r=>rn[r]||r).join(' / ')}</div><div><small>Lượt tải</small>${m.dl.toLocaleString()}</div><div style="grid-column:1/-1"><small>Liên kết tải ZIP</small>${m.zip&&m.zip!='#'?esc(m.zip):'Chưa thiết lập'}</div></div>
+  <div class="info"><div><small>Tác giả</small>${esc(m.author)}</div><div><small>Cập nhật</small>${esc(m.date)}</div><div><small>Thiết bị</small>${esc(m.devices)}</div><div><small>Android</small>${m.android}+</div><div><small>Yêu cầu root</small>${m.root[0]=='none'?'Không':'Có'}</div><div><small>Hỗ trợ</small>${m.root.map(r=>rn[r]||r).join(' / ')}</div><div><small>Lượt tải</small>${m.dl.toLocaleString()}</div><div style="grid-column:1/-1"><small>Các liên kết tải xuống (${links.length})</small>${linksInfo}</div></div>
   <h4>Giới thiệu</h4><p style="color:var(--mut)">${esc(m.desc)} Được xây dựng cho những ai muốn hiệu quả rõ rệt mà không cồng kềnh.</p>
   <h4>Tính năng</h4><ul><li>Cài đặt không can thiệp hệ thống và gỡ sạch sẽ</li><li>Tệp cấu hình có thể chỉnh sửa trong /data/adb</li><li>Mặc định an toàn và tự động khôi phục nếu gặp lỗi</li><li>Script mã nguồn mở để bạn dễ dàng kiểm tra</li></ul>
   <h4>Cách cài đặt</h4><ol><li>Tải file ZIP.</li><li>Mở trình quản lý root và vào mục Module.</li><li>Chọn Cài đặt từ bộ nhớ và chọn file ZIP.</li><li>Khởi động lại thiết bị.</li></ol>
   <h4>Nhật ký thay đổi</h4><ul><li>${esc(m.ver)}: cải thiện độ ổn định và cập nhật các cấu hình mặc định.</li><li>Sửa script cài đặt trên Android ${m.android}+.</li><li>Giảm mức sử dụng bộ nhớ khi nhàn rỗi.</li></ul>
   <h4>Ảnh chụp màn hình</h4><div class="shots">${[0,1,2].map(i=>`<i style="background:linear-gradient(160deg,${col[(m.id+i)%4].split(',')[0]},#000)">${['Bảng điều khiển','Cấu hình','Trạng thái'][i]}</i>`).join('')}</div>
   <h4>Lệnh cài đặt</h4><code id="cmd">${esc(cmd)}</code>
-  <div class="acts" style="margin-top:16px;flex-wrap:wrap"><button class="btn p" data-dl="${m.id}">Tải ZIP</button><button class="btn" id="cc">Sao chép lệnh cài đặt</button><button class="btn" id="cl" data-id="${m.id}">Sao chép liên kết</button><a class="btn" href="${esc(m.github)}" target="_blank" rel="noopener">GitHub</a></div>`;
+  <div class="acts" style="margin-top:16px;flex-wrap:wrap">${renderDlButtons(m)}<button class="btn" id="cc">Sao chép lệnh cài đặt</button><button class="btn" id="cl" data-id="${m.id}">Sao chép liên kết</button><a class="btn" href="${esc(m.github)}" target="_blank" rel="noopener">GitHub</a></div>`;
   $('#dm').classList.add('on');history.replaceState(null,'','#module-'+m.id);
   $('#cc').onclick=()=>copy(cmd,'Đã sao chép lệnh');
   $('#cl').onclick=()=>copy(location.href.split('#')[0]+'#module-'+m.id,'Đã sao chép liên kết');
 }
 function copy(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Sao chép thất bại')}a.remove()})}
-function download(id){
-  const m=mods.find(x=>x.id==id);if(!m)return;m.dl++;save();
-  if(m.zip&&m.zip!='#'){window.open(m.zip,'_blank','noopener')}
-  else{const b=new Blob([`${m.name} ${m.ver}
-Tệp giữ chỗ demo. Hãy thay liên kết ZIP trong bảng quản trị bằng tệp thật.
-`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=m.name.toLowerCase().replace(/\s+/g,'-')+'-demo.txt';a.click()}
-  toast('Bắt đầu tải xuống: '+m.name);stats();
+function download(id,li){
+  const m=mods.find(x=>x.id==id);if(!m)return;
+  const links=normLinks(m);
+  const chosen=links[+li||0]||links[0];
+  m.dl++;save();
+  if(chosen&&chosen.url&&chosen.url!='#'){
+    window.open(chosen.url,'_blank','noopener');
+    toast(`Đang mở ${chosen.label}: ${m.name}`);
+  }else{
+    const b=new Blob([`${m.name} ${m.ver}
+Tệp giữ chỗ demo. Hãy thêm link tải trong bảng quản trị.
+`],{type:'text/plain'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=m.name.toLowerCase().replace(/\s+/g,'-')+'-demo.txt';a.click();
+    toast('Bắt đầu tải xuống: '+m.name);
+  }
+  stats();
 }
 function closeAll(){$$('.modal,#so').forEach(x=>x.classList.remove('on'));if(location.hash.startsWith('#module-'))history.replaceState(null,'','#latest')}
 function adminList(){
-  $('#al').innerHTML=mods.map(m=>`<div><span>${esc(m.name)} <small style="color:var(--mut)">${esc(m.ver)}</small></span><span><button class="btn sm" data-edit="${m.id}">Sửa</button> <button class="btn sm" data-del="${m.id}">Xóa</button></span></div>`).join('')||'<div>Chưa có module nào.</div>';
+  $('#al').innerHTML=mods.map(m=>`<div><span>${esc(m.name)} <small style="color:var(--mut)">${esc(m.ver)} (${normLinks(m).length} link)</small></span><span><button class="btn sm" data-edit="${m.id}">Sửa</button> <button class="btn sm" data-del="${m.id}">Xóa</button></span></div>`).join('')||'<div>Chưa có module nào.</div>';
 }
-function dlList(){$('#dll').innerHTML=mods.map(m=>`<div class="dlr"><b>${esc(m.name)}</b><input data-zin="${m.id}" value="${m.zip&&m.zip!='#'?esc(m.zip):''}" placeholder="https://example.com/module.zip" aria-label="Liên kết ZIP cho ${esc(m.name)}"><span style="display:flex;gap:6px"><button class="btn sm" data-savez="${m.id}">Lưu</button><button class="btn sm" data-testz="${m.id}">Kiểm tra</button></span></div>`).join('')||'<div class="dlr">Chưa có module nào.</div>'}
+function dlList(){
+  $('#dll').innerHTML=mods.map(m=>`<div class="dlr"><b>${esc(m.name)}</b><textarea data-zin="${m.id}" placeholder="Link 1 | https://link1.com&#10;Link 2 | https://link2.com" aria-label="Các link cho ${esc(m.name)}">${esc(linksToText(m))}</textarea><span style="display:flex;gap:6px"><button class="btn sm" data-savez="${m.id}">Lưu</button><button class="btn sm" data-testz="${m.id}">Mở thử</button></span></div>`).join('')||'<div class="dlr">Chưa có module nào.</div>';
+}
 function openAdmin(){adminList();dlList();$('#am').classList.add('on')}
 function clearForm(){editId=null;['n','v','a','i','z','d'].forEach(k=>$('#f_'+k).value='');$('#at').textContent='Gửi một module'}
 function refresh(){save();fillCats();groups();render();stats();adminList();dlList()}
@@ -317,22 +511,39 @@ document.addEventListener('click',e=>{
   if(!t){if(e.target.classList.contains('modal')||e.target.id=='so')closeAll();return}
   const D=t.dataset;
   if(D.view)detail(D.view);
-  else if(D.dl)download(D.dl);
-  else if(D.savez||D.testz){const id=D.savez||D.testz,v=document.querySelector(`[data-zin="${id}"]`).value.trim();
-    if(D.testz){if(!v){toast('Hãy thêm liên kết trước');return}window.open(v,'_blank','noopener');return}
-    if(v&&!/^https?:\/\/\S+$/i.test(v)){toast('Liên kết phải bắt đầu bằng http:// hoặc https://');return}
-    const m=mods.find(x=>x.id==id);m.zip=v||'#';save();adminList();toast(v?'Đã lưu liên kết cho '+m.name:'Đã xóa liên kết của '+m.name)}
+  else if(D.dl)download(D.dl,D.li);
+  else if(D.savez||D.testz){
+    const id=D.savez||D.testz,raw=document.querySelector(`[data-zin="${id}"]`).value;
+    const parsed=parseLinksText(raw);
+    if(D.testz){
+      if(!parsed.length){toast('Hãy thêm ít nhất 1 liên kết trước');return}
+      window.open(parsed[0].url,'_blank','noopener');return;
+    }
+    if(parsed.some(x=>!/^https?:\/\/\S+$/i.test(x.url))){toast('Mỗi liên kết phải bắt đầu bằng http:// hoặc https://');return}
+    const m=mods.find(x=>x.id==id);
+    m.links=parsed;
+    delete m.zip;
+    refresh();
+    toast(parsed.length?`Đã lưu ${parsed.length} link cho ${m.name}`:'Đã xóa liên kết của '+m.name);
+  }
   else if(D.cat){$('#fg').value='';go('',D.cat)}
   else if(D.g!==undefined){e.preventDefault();const g=D.g;$('#nav').classList.remove('open');if(g=='kernelsu'){go('magisk','');$('#fr').value='kernelsu';render()}else{$('#fr').value='';go(g,'')}}
-  else if(D.edit){const m=mods.find(x=>x.id==D.edit);editId=m.id;$('#f_n').value=m.name;$('#f_v').value=m.ver;$('#f_c').value=m.cat;$('#f_r').value=m.root[0];$('#f_a').value=m.android;$('#f_i').value=m.img;$('#f_z').value=m.zip=='#'?'':m.zip;$('#f_d').value=m.desc;$('#at').textContent='Chỉnh sửa module'}
+  else if(D.edit){
+    const m=mods.find(x=>x.id==D.edit);editId=m.id;
+    $('#f_n').value=m.name;$('#f_v').value=m.ver;$('#f_c').value=m.cat;$('#f_r').value=m.root[0];
+    $('#f_a').value=m.android;$('#f_i').value=m.img;$('#f_z').value=linksToText(m);$('#f_d').value=m.desc;
+    $('#at').textContent='Chỉnh sửa module';
+  }
   else if(D.del){if(confirm('Xóa module này?')){mods=mods.filter(x=>x.id!=D.del);refresh();toast('Đã xóa module')}}
   else if(D.close!==undefined)closeAll();
   else if(D.leg){e.preventDefault();toast('Trang '+D.leg+' sắp ra mắt')}
 });
 $('#f_s').onclick=()=>{
   const n=$('#f_n').value.trim();if(!n){toast('Hãy nhập tên module');return}
-  const r=$('#f_r').value,o={name:n,ver:$('#f_v').value.trim()||'v1.0',cat:$('#f_c').value,root:r=='none'?['none']:[r],android:+$('#f_a').value||10,img:$('#f_i').value.trim(),zip:$('#f_z').value.trim()||'#',desc:$('#f_d').value.trim()||'Chưa có mô tả.'};
-  if(editId){Object.assign(mods.find(x=>x.id==editId),o,{date:d(0)});toast('Đã cập nhật module')}
+  const parsedLinks=parseLinksText($('#f_z').value);
+  if(parsedLinks.some(x=>!/^https?:\/\/\S+$/i.test(x.url))){toast('Mỗi liên kết phải bắt đầu bằng http:// hoặc https://');return}
+  const r=$('#f_r').value,o={name:n,ver:$('#f_v').value.trim()||'v1.0',cat:$('#f_c').value,root:r=='none'?['none']:[r],android:+$('#f_a').value||10,img:$('#f_i').value.trim(),links:parsedLinks,desc:$('#f_d').value.trim()||'Chưa có mô tả.'};
+  if(editId){const cur=mods.find(x=>x.id==editId);delete cur.zip;Object.assign(cur,o,{date:d(0)});toast('Đã cập nhật module')}
   else{mods.unshift({id:Math.max(0,...mods.map(x=>x.id))+1,date:d(0),dl:0,author:'Bạn',devices:'Hầu hết thiết bị ARM64',github:'https://github.com',...o});toast('Đã thêm module')}
   clearForm();refresh();
 };
